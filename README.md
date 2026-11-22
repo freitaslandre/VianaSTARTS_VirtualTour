@@ -44,6 +44,6 @@ O projeto consiste no desenvolvimento de uma aplicação interativa 3D que permi
 ```text
 ├── Blender_Source/      # Ficheiros Blender
 ├── Unity_Project/       # Projeto Unity
-├── Docs/                # Relatórios e Documentação do Projeto, bem como ficheiro para dar deploy no GitHub Pages
+├── docs/                # Relatórios e Documentação do Projeto, bem como ficheiro para dar deploy no GitHub Pages
 ├── .gitignore           # Ficheiro configurado para ignorar pastas com enormes conteúdos ao dar push
 └── README.md            # Ficheiro de Apresentação
