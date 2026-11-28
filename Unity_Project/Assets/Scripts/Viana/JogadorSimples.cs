@@ -92,8 +92,14 @@ namespace Viana
             Mouse rato = Mouse.current;
             if (teclado == null) return;  // sem teclado não há nada para fazer; sai do Update
 
+            // Com o painel de um POI aberto (ou no frame em que acabou de fechar) este script não faz nada:
+            // o POIManager é que manda no cursor e no Esc. Sem esta linha, o primeiro clique num botão
+            // do painel voltava a prender o cursor e já não se conseguia clicar mais.
+            if (POIManager.Instance != null && (POIManager.Instance.JanelaAberta || POIManager.Instance.FechouNesteFrame)) return;
+
             // --- Cursor: Esc liberta, clique volta a prender ---
             // wasPressedThisFrame é verdadeiro só no frame em que a tecla foi carregada (um "clique", não "mantido").
+            // O POIManager corre ANTES deste script: se o clique abriu um POI, a linha acima já terminou o Update.
             if (teclado.escapeKey.wasPressedThisFrame) PrenderCursor(false);
             if (rato != null && rato.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
                 PrenderCursor(true);
