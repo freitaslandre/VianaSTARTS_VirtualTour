@@ -119,12 +119,33 @@ namespace Viana
             }
             if (painelRaiz != null) painelRaiz.SetActive(false);
             AtualizarProgresso();
+
+            // Os conteúdos podem chegar mais tarde, do Supabase (ver POIDataManager).
+            // Inscreve-se no aviso; se os dados já tiverem chegado, atualiza logo.
+            if (POIDataManager.Instance != null)
+            {
+                POIDataManager.Instance.DadosCarregados += AoCarregarDados;
+                if (POIDataManager.Instance.Carregado) AoCarregarDados(POIDataManager.Instance.Estado);
+            }
         }
 
         // Se este objeto for destruído, garante que o jogo não fica parado.
         void OnDestroy()
         {
+            if (POIDataManager.Instance != null) POIDataManager.Instance.DadosCarregados -= AoCarregarDados;
             if (Instance == this) { Instance = null; Time.timeScale = 1f; }
+        }
+
+        // Chamado pelo POIDataManager quando os dados (Online, Cache ou Local) já estão nos POIs.
+        // O cartão e o painel leem sempre "poi.dados" no momento em que abrem, por isso já
+        // mostram os textos novos. Aqui só é preciso recontar o total de POIs.
+        void AoCarregarDados(OrigemDados origem)
+        {
+            int n = 0;
+            foreach (POITrigger t in FindObjectsByType<POITrigger>(FindObjectsSortMode.None))
+                if (t.dados != null) n++;  // só contam os POIs que têm dados
+            totalPois = n;
+            AtualizarProgresso();
         }
 
         void Update()
