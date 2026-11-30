@@ -110,3 +110,6 @@ InitTestScene*.unity*
 
 # Backoffice: chaves do Supabase (nunca no Git)
 Backoffice/.env
+
+# Referências locais (plantas, fotos, auditorias)
+Referencias/
