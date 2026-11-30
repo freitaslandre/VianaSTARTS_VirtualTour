@@ -30,13 +30,13 @@ namespace Viana.EditorTools
         // Lista dos prefixos dos nomes das malhas que devem ter colisão.
         // Se o nome de uma malha começar por um destes textos, ganha um Mesh Collider.
         // Ex.: "Paredes_Interiores" começa por "Paredes_" -> tem colisão.
-        // Repara no que NÃO está aqui: Vidros, Portas, Caixilharia, Coberturas, Tetos, Guarda_*.
+        // Repara no que NÃO está aqui: Portas, Caixilharia, Coberturas, Tetos.
         // Por isso o jogador atravessa esses objetos.
         static readonly string[] PrefixosComColisao =
         {
             "Paredes_", "Pavimento_", "Lajes_", "Laje_", "Escada_", "Terraco_", "Pilares", "Terreno",
             "Colunas_Terraco", "Casa_Giratoria_Paredes", "Casa_Giratoria_Plataforma", "Elevador_Estrutura",
-            "Vigas_Salao", "Soco_"
+            "Vigas_Salao", "Soco_", "AVAC_", "Guarda_", "Vidros"
         };
 
         // [MenuItem] cria a entrada de menu "Viana > Preparar modelo selecionado" no topo do Unity.

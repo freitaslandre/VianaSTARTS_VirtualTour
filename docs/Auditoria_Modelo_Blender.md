@@ -4,6 +4,7 @@
 - **Ferramentas:** Blender 5.3.0 (Microsoft Store, `blender-launcher.exe --background`), Python 3.12 + ezdxf 1.4.5, numpy, scipy, matplotlib
 - **Data:** 2026-11-30
 - **Material de apoio:** `Referencias/_auditoria/` (imagens, sobreposições, scripts e JSON intermédios). Esta pasta não entra no Git.
+- **Ficheiro atual (atualizado a 2026-11-30):** o modelo é agora um ficheiro único, `Blender_Source/UNITY_Viana_STARTS.blend`. Já inclui as correções da Fase 1 (v1.2) e as do terraço e da empena (v1.3). Os ficheiros v1.1 e v1.2 saíram do repositório.
 
 > **Como ler as medidas.** O modelo usa 1 unidade = 1 m, com +X = Nascente, +Y = Norte, +Z = cima e z = 0 no pavimento acabado do piso 0.
 > Os DXF são folhas completas. As medidas foram tiradas da geometria (linhas) e não de cotas escritas (ver §(f)).
@@ -280,3 +281,31 @@ Regras para cada passo:
   - `lib.py`, `dxfsurvey.py`, `reg_plan.py`, `ov_plan.py`, `elev.py`, `profile.py`, `tops.py`, `vaos.py`, `zoom.py`, `ov_cob.py`, `cortes.py`, `annex.py` correm em Python normal.
 - `blender-launcher.exe` (alias da Store) arranca o Blender de forma assíncrona. Os scripts escrevem um ficheiro `.done` e o `runbl.ps1` espera por ele.
 - Nenhum `.blend`, FBX ou ficheiro do Unity foi alterado. Os SHA-256 dos `.blend` antes e depois coincidem e não foi criado nenhum `.blend1`.
+
+---
+
+## (g) Estado depois das correções (2026-11-30)
+
+Ficheiro: `Blender_Source/UNITY_Viana_STARTS.blend`.
+
+**Feito:**
+- **Bloco 1 (falhas técnicas):**
+  - passos 1–5 na v1.2: capitéis, faces duplicadas, terreno, escada norte e soco;
+  - passo 5 concluído na v1.3: Molduras_Entrada encostada à parede;
+  - passo 7 na v1.3: folgas Terraco/Lajes/Colunas/Paredes_Volume_Novo.
+  - O passo 6 (folgas da Cobertura_Principal e das coberturas dos anexos) **não** foi feito.
+- **Passo 8 (colisões):** juntaram-se `AVAC_`, `Guarda_` e `Vidros` aos prefixos do `ViannaModelSetup.cs`. As `Guarda_*_FG15` passam a ter colisão.
+- **Correções novas (v1.3):**
+  - passagem VI.53 com 2,00 m de altura e porta VI.52 com 3,50 m;
+  - terraço superior: pátio aberto, platibandas, pilares de remate, guarda e recinto técnico aberto com plataforma, escada de madeira e AVAC;
+  - empena poente: sem as abas do beirado, janelas laterais 0,40 m mais abaixo.
+- **Correção a esta auditoria:** as **Colunas_Terraco aparecem na folha 011** (duas colunas, x −3,5…−2,9). O #16 da tabela c.1 e o ponto 8 da secção (d) estavam errados.
+
+**Pendente (Fase 2):**
+1. **Corredor do piso 0 (022):** no PDF (folha 011) acaba em y ≈ 11,2, com porta dupla. A norte é exterior coberto. No modelo, o pavimento e o teto interiores continuam até y = 20,1.
+2. **Nível da cobertura verde:** o modelo tem a brita a 5,95, acima da platibanda (5,71). No PDF (corte A) fica a cerca de 5,25–5,50.
+3. **Pilares NW/SW da nave** (x ≈ −3,2): o corte A dá-lhes cerca de 8,45 até à cornija e 8,7 até à ponta. O modelo tem 7,00 e 7,46.
+4. **Colunas_Terraco:** confirmar a coluna norte, que passa 15 cm além da laje (y 23,35 contra 23,20).
+5. **Nível do terraço:** o corte A indica cerca de 4,70 para o pavimento. Manteve-se 4,50 para coincidir com a escada.
+6. Passos 6 e 9–25 do plano (e), exceto o 24 (terraço, já feito): coberturas dos anexos, coruchéus duplicados dos cunhais da nave, portões, talude das pilastras, janelas nascentes dos anexos, terreno inclinado, muros a sudoeste e casa giratória.
+7. Frinchas que já existiam e se mantêm: laje da cobertura verde contra a fachada poente, e tetos e lajes interiores que param 5–6 cm antes das paredes (ver `Referencias/_auditoria/v1.3/testes/frinchas_v1.3.json`).
