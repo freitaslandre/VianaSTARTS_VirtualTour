@@ -92,15 +92,18 @@ namespace Viana
         string CaminhoManifesto { get { return Path.Combine(Application.persistentDataPath, NomeFicheiroManifesto); } }
         string PastaImagens { get { return Path.Combine(Application.persistentDataPath, NomePastaImagens); } }
 
-        // Idioma escolhido no ConfigSupabase ("pt" por omissão).
+                // Idioma dos textos: o que o jogador escolheu nas Definições; se ainda não escolheu, o do ConfigSupabase.
         string Idioma
         {
             get
             {
+                if (Definicoes.TemIdiomaGuardado) return Definicoes.Idioma;
                 if (config == null || string.IsNullOrWhiteSpace(config.idioma)) return "pt";
                 return config.idioma.Trim().ToLowerInvariant();
             }
         }
+
+        string idiomaAplicado;   // idioma com que os textos foram aplicados da última vez
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         // Função do plugin Assets/Plugins/WebGL/VianaFicheiros.jslib (copia os ficheiros para o IndexedDB).
@@ -165,6 +168,7 @@ namespace Viana
 
             // ---------- 4. TEXTOS: cópias em memória dos POIData ----------
             int aplicados = AplicarTextos(Manifesto);
+                idiomaAplicado = Idioma;   // lembra com que idioma ficaram os textos
 
             // ---------- 5. IMAGENS ----------
             // Só se volta a descarregar se estivermos online E a versão dos dados mudou.
@@ -306,6 +310,48 @@ namespace Viana
             Viana_SincronizarFicheiros();
 #endif
         }
+
+                // ====================================================================
+        // Idioma: troca os textos quando o jogador muda o idioma nas Definições
+        // ====================================================================
+
+        // Inscreve-se no aviso das Definições enquanto este objeto existe.
+        void OnEnable()  { Definicoes.AoMudar += AoMudarDefinicoes; }
+        void OnDisable() { Definicoes.AoMudar -= AoMudarDefinicoes; }
+
+        // Chamado quando QUALQUER definição muda (volume, qualidade...). Só nos interessa o idioma.
+        void AoMudarDefinicoes()
+        {
+            if (Manifesto == null) return;          // sem manifesto (dados Locais) não há traduções
+            if (Idioma == idiomaAplicado) return;   // o idioma não mudou
+            idiomaAplicado = Idioma;
+
+            // Troca os textos das cópias que já existem, sem criar cópias novas e sem mexer nas imagens.
+            Dictionary<string, TemaManifesto> temas = new Dictionary<string, TemaManifesto>();
+            if (Manifesto.temas != null) foreach (TemaManifesto t in Manifesto.temas) if (t != null && !string.IsNullOrEmpty(t.id)) temas[t.id] = t;
+
+            foreach (POIManifesto p in Manifesto.pois)
+            {
+                POIData copia;
+                if (p == null || !copias.TryGetValue(p.id, out copia)) continue;
+
+                copia.titulo = Escolher(p.titulo, copia.titulo);
+                copia.resumo = Escolher(p.resumo, copia.resumo);
+                copia.texto = Escolher(p.texto, copia.texto);
+
+                TemaManifesto tema;
+                if (temas.TryGetValue(p.tema_id ?? "", out tema)) copia.tema = Escolher(tema.nome, copia.tema);
+
+                // Legendas: só se houver tantas como imagens do manifesto, pela mesma ordem.
+                if (p.media != null && copia.legendas != null)
+                {
+                    List<MediaManifesto> lista = p.media.Where(x => x != null && x.tipo == "imagem" && !string.IsNullOrWhiteSpace(x.url)).OrderBy(x => x.ordem).ToList();
+                    if (lista.Count == copia.legendas.Length)
+                        for (int i = 0; i < lista.Count; i++) copia.legendas[i] = lista[i].legenda != null ? lista[i].legenda.Em(Idioma) : "";
+                }
+            }
+        }
+
 
         // ====================================================================
         // 4. Textos: cópia de cada POIData com os dados do manifesto

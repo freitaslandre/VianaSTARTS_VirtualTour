@@ -1,0 +1,60 @@
+// ============================================================================
+// Textos.cs
+// A TABELA de textos da interface em português e inglês.
+// Cada texto tem uma "chave" (ex.: "menu.livre") e duas traduções: [0] = PT, [1] = EN.
+// Para acrescentar um texto novo, junta uma linha à tabela.
+//
+// Uso: Textos.Obter("menu.livre") devolve o texto no idioma das Definicoes.
+// ============================================================================
+
+using System.Collections.Generic;
+
+namespace Viana
+{
+    public static class Textos
+    {
+        // Dicionário: chave -> { português, inglês }.
+        static readonly Dictionary<string, string[]> tabela = new Dictionary<string, string[]>
+        {
+            // ----- Menu inicial (E01) -----
+            { "menu.titulo",       new[] { "Viana S+T+ARTS Center", "Viana S+T+ARTS Center" } },
+            { "menu.subtitulo",    new[] { "Visita virtual 3D", "3D virtual tour" } },
+            { "menu.livre",        new[] { "Exploração Livre", "Free Exploration" } },
+            { "menu.guiada",       new[] { "Visita Guiada", "Guided Tour" } },
+            { "menu.embreve",      new[] { "Em breve", "Coming soon" } },
+            { "menu.definicoes",   new[] { "Definições", "Settings" } },
+            { "menu.sair",         new[] { "Sair", "Quit" } },
+
+            // ----- Definições (E10) -----
+            { "def.titulo",        new[] { "Definições", "Settings" } },
+            { "def.idioma",        new[] { "Idioma", "Language" } },
+            { "def.qualidade",     new[] { "Qualidade gráfica", "Graphics quality" } },
+            { "def.volume",        new[] { "Volume", "Volume" } },
+            { "def.sensibilidade", new[] { "Sensibilidade do rato", "Mouse sensitivity" } },
+            { "def.fechar",        new[] { "Fechar", "Close" } },
+            { "qualidade.0",       new[] { "Móvel", "Mobile" } },
+            { "qualidade.1",       new[] { "Computador", "Desktop" } },
+
+            // ----- Pausa (E11) -----
+            { "pausa.titulo",      new[] { "Pausa", "Paused" } },
+            { "pausa.retomar",     new[] { "Retomar", "Resume" } },
+            { "pausa.menu",        new[] { "Voltar ao menu", "Back to menu" } },
+
+            // ----- Tutorial de controlos (E02) -----
+            { "tutorial.titulo",   new[] { "Como visitar", "How to explore" } },
+            { "tutorial.texto",    new[] {
+                "W A S D: andar\nRato: olhar à volta\nBotão esquerdo na esfera: abrir um ponto de interesse\nP: pausa\nEsc: libertar o cursor",
+                "W A S D: walk\nMouse: look around\nLeft click on a sphere: open a point of interest\nP: pause\nEsc: release the cursor" } },
+            { "tutorial.continuar", new[] { "Continuar", "Continue" } },
+        };
+
+        // Devolve o texto da chave no idioma atual. Se a chave não existir, mostra-a entre [ ].
+        public static string Obter(string chave)
+        {
+            string[] traducoes;
+            if (!tabela.TryGetValue(chave, out traducoes)) return "[" + chave + "]";
+            int indice = Definicoes.Idioma == "en" ? 1 : 0;  // 0 = português, 1 = inglês
+            return traducoes[indice];
+        }
+    }
+}
