@@ -3,7 +3,7 @@
 - **Ficheiro auditado:** `Blender_Source/UNITY_Viana_STARTS_completo_v1.1.blend` (aberto só para leitura, nunca guardado)
 - **Ferramentas:** Blender 5.3.0 (Microsoft Store, `blender-launcher.exe --background`), Python 3.12 + ezdxf 1.4.5, numpy, scipy, matplotlib
 - **Data:** 2026-11-30
-- **Material de apoio:** `Referencias/_auditoria/` (imagens, sobreposições, scripts e JSON intermédios). Esta pasta não entra no Git.
+- **Material de apoio:** `Referencias/_auditoria/` (imagens, sobreposições e JSON intermédios). Esta pasta não entra no Git.
 - **Ficheiro atual (atualizado a 2026-11-30):** o modelo é agora um ficheiro único, `Blender_Source/UNITY_Viana_STARTS.blend`. Já inclui as correções da Fase 1 (v1.2) e as do terraço e da empena (v1.3). Os ficheiros v1.1 e v1.2 saíram do repositório.
 
 > **Como ler as medidas.** O modelo usa 1 unidade = 1 m, com +X = Nascente, +Y = Norte, +Z = cima e z = 0 no pavimento acabado do piso 0.
@@ -59,7 +59,7 @@
 | Escada_Exterior_Norte | −7,24 … 2,40 | 24,66 … 26,31 | 0 … 4,45 |
 | Terreno | −36 … 49 | −40 … 35 | −0,40 … −0,02 |
 
-A lista completa de bounding boxes está em `Referencias/_auditoria/scripts/inv.json`.
+A lista completa de bounding boxes está em `Referencias/_auditoria/dados/inv.json`.
 
 **Avaliação geral.**
 - **A planta é muito fiel ao projeto.** Registada a planta do piso 0 (folha 011), 84% dos pontos das paredes do modelo ficam a menos de 10 cm das linhas do DXF. As paredes do edifício existente têm mediana de 1,0 cm; pilares e paredes interiores, menos de 1 cm.
@@ -85,7 +85,7 @@ Método: bmesh em coordenadas do mundo; KD-tree com tolerância de 0,1 mm para v
 | Vários (Caixilharia 552, Molduras_Janelas 272, Revestimento 162, Paredes_Existente 148, …) | vértices "duplicados": cantos coincidentes de **caixas diferentes** (ilhas separadas) | — | Informativo: não é erro, mas mostra que as peças são caixas soltas encostadas, não uma malha unida |
 | Paredes_Edificio_Existente (262 caixas), Molduras_Janelas, Caixilharia, Elevador_Estrutura… | caixas da **mesma** peça que se interpenetram (pares de triângulos que se cruzam: 1626, 1132, 5444, 816) | — | Baixa para render; aumenta faces escondidas e o custo das colisões |
 
-**Sem ocorrências em nenhum objeto:** arestas non-manifold (> 2 faces), arestas de fronteira (buracos), arestas soltas, vértices soltos, ilhas abertas e faces não planas (> 1 mm). Pelo sinal do volume, também não há ilhas invertidas. Os 59 objetos estão em `Referencias/_auditoria/scripts/mesh.json`.
+**Sem ocorrências em nenhum objeto:** arestas non-manifold (> 2 faces), arestas de fronteira (buracos), arestas soltas, vértices soltos, ilhas abertas e faces não planas (> 1 mm). Pelo sinal do volume, também não há ilhas invertidas. Os 59 objetos estão em `Referencias/_auditoria/dados/mesh.json`.
 
 ### b.2 Folgas (1 mm – 10 cm) e sobreposições entre peças exteriores
 
@@ -215,7 +215,7 @@ Pelos DXF e pelas fotos. As fotos com nome (`ala_este(principal)`, `ala_sul`, `i
 Regras para cada passo:
 - trabalhar numa cópia nova (`…_v1.2.blend`) e guardar antes de começar;
 - um passo = uma fachada ou um elemento;
-- no fim de cada passo, voltar a correr `scripts/mesh.py` e `scripts/render.py` e comparar com as sobreposições;
+- no fim de cada passo, voltar a correr os testes de malha e de folgas e os renders, e comparar com as sobreposições;
 - exportar o FBX só no fim de cada bloco.
 
 **Bloco 1: falhas técnicas** (sem mudar a forma)
@@ -276,10 +276,8 @@ Regras para cada passo:
 
 ### Anexo: reprodutibilidade
 
-- Scripts em `Referencias/_auditoria/scripts/`:
-  - `inv.py`, `mesh.py`, `fbx.py`, `render.py`, `export.py` correm em Blender background (via `runbl.ps1`);
-  - `lib.py`, `dxfsurvey.py`, `reg_plan.py`, `ov_plan.py`, `elev.py`, `profile.py`, `tops.py`, `vaos.py`, `zoom.py`, `ov_cob.py`, `cortes.py`, `annex.py` correm em Python normal.
-- `blender-launcher.exe` (alias da Store) arranca o Blender de forma assíncrona. Os scripts escrevem um ficheiro `.done` e o `runbl.ps1` espera por ele.
+- Os JSON intermédios estão em `Referencias/_auditoria/dados/`.
+- `blender-launcher.exe` (alias da Store) arranca o Blender de forma assíncrona, por isso cada execução em background escreve um ficheiro `.done` no fim.
 - Nenhum `.blend`, FBX ou ficheiro do Unity foi alterado. Os SHA-256 dos `.blend` antes e depois coincidem e não foi criado nenhum `.blend1`.
 
 ---
@@ -299,6 +297,15 @@ Ficheiro: `Blender_Source/UNITY_Viana_STARTS.blend`.
   - passagem VI.53 com 2,00 m de altura e porta VI.52 com 3,50 m;
   - terraço superior: pátio aberto, platibandas, pilares de remate, guarda e recinto técnico aberto com plataforma, escada de madeira e AVAC;
   - empena poente: sem as abas do beirado, janelas laterais 0,40 m mais abaixo.
+- **Pilares (imagens em `Referencias/_auditoria/v1.3/pilares/`):**
+  - **Modelo copiado:** o pilar de canto NW do anexo sul. Copiaram-se a geometria e os materiais do corpo (`Pilares`, 0,775 × 0,775, Pedra_Cinza), do capitel (`Capiteis_Pilares`, 65 vértices, Pedra_Cinza) e do soco (`Pilares_Soco`, Granito_Cinza).
+  - **Anexo norte:** novo objeto `Pilares_Anexo_Norte` com os 4 cantos.
+    - Tem corpo, capitel e soco. A cornija vai de 4,95 a 5,07 e a ponta chega a 5,35. Pelo alçado nascente (021), o corpo vai até cerca de 4,95, a cornija até cerca de 5,09 e a ponta até cerca de 5,47.
+    - Em SE e NE, os blocos de cunhal de `Paredes_Edificio_Existente` (0,775) foram substituídos pelos pilares.
+    - A folha 013 desenha pilar em SW, SE e NE, mas **não em NW**. O pilar NW foi feito a pedido.
+  - **Terraço:** `Pilares_Remate_Terraco` refeito.
+    - Passou a ter material Pedra_Cinza e o capitel copiado. O colar assenta no cunhal da ala, a 4,20; a cornija vai de 4,83 a 4,95 e a ponta chega a 5,23. No corte C: cornija a 4,85–5,00 e ponta a 5,37.
+    - A guarda e a platibanda da banda foram ajustadas aos pilares novos.
 - **Correção a esta auditoria:** as **Colunas_Terraco aparecem na folha 011** (duas colunas, x −3,5…−2,9). O #16 da tabela c.1 e o ponto 8 da secção (d) estavam errados.
 
 **Pendente (Fase 2):**
@@ -308,4 +315,5 @@ Ficheiro: `Blender_Source/UNITY_Viana_STARTS.blend`.
 4. **Colunas_Terraco:** confirmar a coluna norte, que passa 15 cm além da laje (y 23,35 contra 23,20).
 5. **Nível do terraço:** o corte A indica cerca de 4,70 para o pavimento. Manteve-se 4,50 para coincidir com a escada.
 6. Passos 6 e 9–25 do plano (e), exceto o 24 (terraço, já feito): coberturas dos anexos, coruchéus duplicados dos cunhais da nave, portões, talude das pilastras, janelas nascentes dos anexos, terreno inclinado, muros a sudoeste e casa giratória.
-7. Frinchas que já existiam e se mantêm: laje da cobertura verde contra a fachada poente, e tetos e lajes interiores que param 5–6 cm antes das paredes (ver `Referencias/_auditoria/v1.3/testes/frinchas_v1.3.json`).
+7. **Cobertura do anexo norte:** o beirado do telhado de 4 águas sobressai até às faces exteriores e atravessa os pilares de canto novos. Fica resolvido com o passo 9, que recua a cobertura para dentro da platibanda, como na foto `anexo_telhado_cantos.jpeg`.
+8. Frinchas que já existiam e se mantêm: laje da cobertura verde contra a fachada poente, e tetos e lajes interiores que param 5–6 cm antes das paredes (ver `Referencias/_auditoria/v1.3/testes/frinchas_v1.3.json`).
