@@ -39,8 +39,8 @@ insert into public.poi (
 ) values
     ('P01', 'arquitetura',
      'Fachada Nascente e Pórtico de Entrada', 'East Façade and Entrance Portico',
-     'Alçado nascente e entrada do edifício. [a confirmar]', '',
-     E'O Viana S+T+ARTS Center é o antigo Matadouro Municipal de Viana do Castelo, reabilitado.\n\nAlçado nascente, onde fica a entrada.\n\n[a confirmar: elementos preservados, intervenção e materiais da fachada.]', '',
+     'Alçado nascente e entrada do edifício. [a confirmar]', 'East façade and entrance of the building. [to be confirmed]',
+     E'O Viana S+T+ARTS Center é o antigo Matadouro Municipal de Viana do Castelo, reabilitado.\n\nAlçado nascente, onde fica a entrada.\n\n[a confirmar: elementos preservados, intervenção e materiais da fachada.]', E'The Viana S+T+ARTS Center is the former Municipal Slaughterhouse of Viana do Castelo, now rehabilitated.\n\nEast façade, where the entrance is.\n\n[to be confirmed: preserved elements, intervention and façade materials.]',
      20.6, 1, 0.3, 5, true),
 
     ('P02', 'inovacao',
@@ -55,14 +55,14 @@ insert into public.poi (
 
     ('P04', 'programa',
      'Receção e Acolhimento', 'Reception and Welcome',
-     'Espaço 010 do projeto de execução. [a confirmar]', '',
-     E'Receção do edifício (espaço 010 do projeto de execução da MVCC Arquitectos).\n\n[a confirmar: função, área, materiais e relação com a nave.]', '',
+     'Espaço 010 do projeto de execução. [a confirmar]', 'Space 010 of the execution project. [to be confirmed]',
+     E'Receção do edifício (espaço 010 do projeto de execução da MVCC Arquitectos).\n\n[a confirmar: função, área, materiais e relação com a nave.]', E'Reception of the building (space 010 of the MVCC Arquitectos execution project).\n\n[to be confirmed: function, area, materials and relation to the main hall.]',
      2.85, 1, -9.05, 3, true),
 
     ('P05', 'programa',
      'Nave Principal e Área de Exposição', 'Main Hall and Exhibition Area',
-     'Espaço 030 do projeto de execução. [a confirmar]', '',
-     E'Nave e área de exposição (espaço 030 do projeto de execução da MVCC Arquitectos).\n\nÉ aqui que está previsto o quiosque interativo (conceito ainda por validar com os orientadores).\n\n[a confirmar: dimensões, usos e estrutura da cobertura.]', '',
+     'Espaço 030 do projeto de execução. [a confirmar]', 'Space 030 of the execution project. [to be confirmed]',
+     E'Nave e área de exposição (espaço 030 do projeto de execução da MVCC Arquitectos).\n\nÉ aqui que está previsto o quiosque interativo (conceito ainda por validar com os orientadores).\n\n[a confirmar: dimensões, usos e estrutura da cobertura.]', E'Main hall and exhibition area (space 030 of the MVCC Arquitectos execution project).\n\nThe interactive kiosk is planned to be here (concept still to be validated with the supervisors).\n\n[to be confirmed: dimensions, uses and roof structure.]',
      9.35, 1, 0.3, 3, true),
 
     ('P06', 'programa',
