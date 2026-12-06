@@ -41,6 +41,7 @@ namespace Viana
         [Tooltip("Velocidade de caminhada em m/s (especificação: 1,5)")]
         public float velocidade = 7.5f;   // metros por segundo. O "f" indica que o número é float.
         public float gravidade = -9.81f;  // aceleração da gravidade (m/s²), negativa porque puxa para baixo (eixo Y)
+        [Tooltip("Altura do salto em metros")]public float alturaSalto = 1.0f;
 
         [Header("Olhar")]
         [Tooltip("Graus por pixel de movimento do rato")]
@@ -145,6 +146,11 @@ namespace Viana
             // Se está no chão e a "queda" ainda é negativa, fixa-a num valor pequeno (-2).
             // Isto mantém o CharacterController colado ao chão (senão isGrounded oscila).
             if (controlador.isGrounded && velocidadeQueda < 0f) velocidadeQueda = -2f;
+
+            // Salto: só quando está no chão. v = raiz(altura * -2 * gravidade) dá a velocidade inicial
+            // necessária para subir exatamente "alturaSalto" metros.
+            if (controlador.isGrounded && teclado.spaceKey.wasPressedThisFrame)
+            velocidadeQueda = Mathf.Sqrt(alturaSalto * -2f * gravidade);
 
             // Aceleração: velocidade += aceleração * tempo. Time.deltaTime é a duração do último frame (em segundos),
             // por isso o resultado é igual em computadores rápidos e lentos.

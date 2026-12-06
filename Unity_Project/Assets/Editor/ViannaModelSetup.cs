@@ -36,7 +36,7 @@ namespace Viana.EditorTools
         {
             "Paredes_", "Pavimento_", "Lajes_", "Laje_", "Escada_", "Terraco_", "Pilares", "Terreno",
             "Colunas_Terraco", "Casa_Giratoria_Paredes", "Casa_Giratoria_Plataforma", "Elevador_Estrutura",
-            "Vigas_Salao", "Soco_", "AVAC_", "Guarda_", "Vidros"
+            "Vigas_Salao", "Soco_", "AVAC_", "Guarda_", "Vidros", "Cobertura_"
         };
 
         // [MenuItem] cria a entrada de menu "Viana > Preparar modelo selecionado" no topo do Unity.
