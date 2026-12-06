@@ -308,12 +308,77 @@ Ficheiro: `Blender_Source/UNITY_Viana_STARTS.blend`.
     - A guarda e a platibanda da banda foram ajustadas aos pilares novos.
 - **Correção a esta auditoria:** as **Colunas_Terraco aparecem na folha 011** (duas colunas, x −3,5…−2,9). O #16 da tabela c.1 e o ponto 8 da secção (d) estavam errados.
 
-**Pendente (Fase 2):**
-1. **Corredor do piso 0 (022):** no PDF (folha 011) acaba em y ≈ 11,2, com porta dupla. A norte é exterior coberto. No modelo, o pavimento e o teto interiores continuam até y = 20,1.
-2. **Nível da cobertura verde:** o modelo tem a brita a 5,95, acima da platibanda (5,71). No PDF (corte A) fica a cerca de 5,25–5,50.
-3. **Pilares NW/SW da nave** (x ≈ −3,2): o corte A dá-lhes cerca de 8,45 até à cornija e 8,7 até à ponta. O modelo tem 7,00 e 7,46.
-4. **Colunas_Terraco:** confirmar a coluna norte, que passa 15 cm além da laje (y 23,35 contra 23,20).
-5. **Nível do terraço:** o corte A indica cerca de 4,70 para o pavimento. Manteve-se 4,50 para coincidir com a escada.
-6. Passos 6 e 9–25 do plano (e), exceto o 24 (terraço, já feito): coberturas dos anexos, coruchéus duplicados dos cunhais da nave, portões, talude das pilastras, janelas nascentes dos anexos, terreno inclinado, muros a sudoeste e casa giratória.
-7. **Cobertura do anexo norte:** o beirado do telhado de 4 águas sobressai até às faces exteriores e atravessa os pilares de canto novos. Fica resolvido com o passo 9, que recua a cobertura para dentro da platibanda, como na foto `anexo_telhado_cantos.jpeg`.
-8. Frinchas que já existiam e se mantêm: laje da cobertura verde contra a fachada poente, e tetos e lajes interiores que param 5–6 cm antes das paredes (ver `Referencias/_auditoria/v1.3/testes/frinchas_v1.3.json`).
+**Pendentes da Fase 1, estado depois da Fase 2 (4/12/2026):**
+1. ✅ **Corredor do piso 0:** o interior acaba em y = 11,30, com porta dupla envidraçada (folhas em `Portas`, sem colisão). De 11,30 a 20,10 o pavimento é exterior (`Lajetas_Betao`).
+2. ✅ **Cobertura verde:** acabamento a 5,69 (corte D), laje entre 5,01 e 5,41.
+3. ✅ **Pilares NW/SW da nave:** corpo até 8,38 e remate até 8,70. Não levam pinha (decisão D1), por isso não chegam a 8,88.
+4. ✅ **Colunas_Terraco:** a coluna norte foi recuada 0,15 e fica à face da laje (y 22,60…23,20), como na foto `patio_da_frente_03`.
+5. ⏸ **Nível do terraço:** mantém-se 4,50, para coincidir com a escada (fora da Fase 2).
+6. ✅ **Passos do plano (e):** feitos na Fase 2, exceto o terreno inclinado, que fica plano por decisão.
+7. ✅ **Cobertura do anexo norte:** já não sai da platibanda nem atravessa os pilares.
+8. ✅ **Frinchas antigas:** os tetos e as lajes interiores encostam às paredes; a cobertura verde encosta à fachada poente e à sul.
+
+## Fase 2 (4/12/2026): estrutura igual à obra
+
+**Ficheiros**
+- Plano e decisões D1–D9: `Referencias/_auditoria/fase2/antes/PLANO_Fase2.md`.
+- Imagens: `Referencias/_auditoria/fase2/antes/` e `Referencias/_auditoria/fase2/depois/` (foto, antes e depois lado a lado; os 4 alçados; a vista de cima).
+- Script: `Blender_Source/scripts/fix_fase2.py`. Corre uma só vez sobre o `.blend` do commit 949b186.
+- Testes reescritos:
+  - `teste_malha.py`: defeitos de malha por objeto;
+  - `teste_frinchas.py`: folgas de 3 mm a 8 cm entre objetos;
+  - `snapshot.py`: impressão digital de cada objeto, para comparar com o commit.
+
+**Decisões aplicadas**
+- Regra geral: onde a obra e o PDF diferem, segue-se a obra.
+- **D1, remate único:** em todos os pilares, uma laje saliente de 8 cm com 12 cm de espessura e uma pirâmide baixa de 20 cm, sem pinha.
+- **D2:** salas poente com paredes e vão largo.
+- **D3:** ressalto com remate inclinado em todas as pilastras de fachada.
+- **D4:** muros a 1,0 m; pilares dos portões até cerca de 2,9.
+- **D5:** casa giratória em vidro.
+- **D6:** pilares NW/SW subidos (8,38, mais o remate).
+- **D7:** cobertura verde a 5,69.
+- **D8:** porta envidraçada no corredor.
+- **D9:** apagado o `.blend1` antigo, que era igual ao `.blend`.
+
+**Objetos novos**
+- **Com colisão:**
+  - `Pilares_Anexo_Sul`;
+  - `Pilares_Simbolos`, motivo das pilastras altas em relevo de 2 cm;
+  - `Paredes_Muros_Exteriores`;
+  - `Pavimento_Rampa_Casa_Giratoria`.
+- **Sem colisão** (ficam por trás de um recorte):
+  - `Detalhe_Cortica_Nave`;
+  - `Detalhe_Canhamo_Sala_Norte`;
+  - `Detalhe_Canhamo_Sala_Meio`;
+  - `Detalhe_Canhamo_Exterior_Escadas`;
+  - `Detalhe_Palha_Sala_Meio`;
+  - `Detalhe_Palha_Sala_Sul`.
+
+**Renomeado:** `Revestimento_Cortica_Nave` → `Revestimento_Madeira_Nave`. O objeto passa a ter material `Madeira_Painel`.
+
+**Materiais novos** (só cor): `Madeira_Painel`, `Cortica`, `Canhamo`, `Palha`, `Granito` (socos), `Aco_Laranja` (estrado da casa giratória).
+
+**Testes**
+- Malha: zero defeitos antes e depois (fronteiras, não-manifold, faces nulas ou duplicadas, normais).
+- Comparação com o commit: mudaram 30 objetos, todos de pontos aprovados; 39 ficaram iguais.
+- Frinchas: 258 pares e 9057 vértices antes; 265 pares e 10354 vértices depois (ficheiros `teste_*_antes.json` e `teste_*_depois.json` em `fase2/depois/`).
+  - O aumento vem de geometria nova que, por desenho, fica a menos de 8 cm de outra:
+    - relevo dos símbolos (2 cm);
+    - aba de 4 cm dos socos à volta dos ressaltos;
+    - molduras salientes e fundo dos recortes `Detalhe_*` (1,5 cm);
+    - peças encaixadas, que o teste mede sem sinal.
+  - Ficaram resolvidas, entre outras: tetos e laje de madeira ↔ paredes, cobertura verde ↔ parede poente, forro poente das salas ↔ parede, pilares ↔ capitéis antigos.
+
+**Pendente (depois da Fase 2):**
+1. **Nível do terraço** (4,50 contra cerca de 4,70 no corte A): mantém-se.
+2. **Terreno inclinado:** fica plano por decisão.
+3. **Valores estimados a confirmar em obra:**
+   - casa giratória: 9,0 × 5,0, beirado 3,15 e cumeeira 4,00, com a porta na empena nascente;
+   - anel da casa giratória com 0,40 m de altura (+ 0,05 de estrado);
+   - rampa de 1,5 × 5,5 m, a nascente do anel;
+   - vão largo das salas: 3,0 × 2,6;
+   - posição e tamanho dos painéis de cânhamo e de palha;
+   - traçado dos muros a sudoeste.
+4. **Material das pilastras:** as pilastras continuam com `Pedra_Cinza`, mas na obra são rebocadas a branco. Fica para a fase dos revestimentos.
+5. **Portão norte:** o caixilho de vidro com 4,3 m, que vinha da v1.3, foi retirado do vão e do troço até ao anexo, porque na foto `barreiras…lateral_norte_01` o vão está aberto e ao lado só há o murete. Falta saber que portão a obra vai pôr ali.
