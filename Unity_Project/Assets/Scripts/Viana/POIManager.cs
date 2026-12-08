@@ -81,8 +81,10 @@ namespace Viana
         public bool CartaoAberto { get { return cartaoRaiz != null && cartaoRaiz.gameObject.activeSelf; } }
         // Verdadeiro se o painel grande está visível.
         public bool PainelGrandeAberto { get { return painelRaiz != null && painelRaiz.activeSelf; } }
+        // Verdadeiro se a lista de POIs (tecla M) está aberta. Quem o muda é o ListaPOIs.
+        public bool ListaAberta { get; private set; }
         // Verdadeiro se há qualquer janela aberta (o JogadorSimples usa isto para não mexer no cursor).
-        public bool JanelaAberta { get { return CartaoAberto || PainelGrandeAberto; } }
+        public bool JanelaAberta { get { return CartaoAberto || PainelGrandeAberto || ListaAberta; } }
         // Mantido com o nome antigo, por compatibilidade com outros scripts.
         public bool PainelAberto { get { return JanelaAberta; } }
         // Verdadeiro no frame em que acabou de se fechar uma janela.
@@ -148,13 +150,29 @@ namespace Viana
             AtualizarProgresso();
         }
 
+        // Chamado pelo ListaPOIs quando a lista abre ou fecha.
+        public void DefinirListaAberta(bool aberta)
+        {
+            ListaAberta = aberta;
+            if (!aberta) frameFecho = Time.frameCount;  // o clique ou tecla que fechou não conta para mais nada
+        }
+
+        // Este POI já foi visitado? (usado pela lista de POIs)
+        public bool FoiVisitado(string id)
+        {
+            return visitados.Contains(id);
+        }
+
         void Update()
         {
             // Com o jogo parado (timeScale = 0) usamos o tempo "sem escala" para contar os segundos.
-            if (JanelaAberta) tempoAberto += Time.unscaledDeltaTime;
+            if (CartaoAberto || PainelGrandeAberto) tempoAberto += Time.unscaledDeltaTime;
 
             // A mira (pontinho no centro) só aparece com o cursor preso e sem janelas abertas.
             if (miraRaiz != null) miraRaiz.SetActive(CursorPreso() && !JanelaAberta);
+
+            // Com a lista aberta, quem trata das teclas e dos cliques é o ListaPOIs.
+            if (ListaAberta) return;
 
             // Esc fecha tudo.
             Keyboard teclado = Keyboard.current;

@@ -17,6 +17,7 @@
 // "using" importa espaços de nomes: dizem ao C# onde procurar as classes que usamos.
 using UnityEngine;              // classes base do Unity: MonoBehaviour, Vector3, Transform, Time, Cursor...
 using UnityEngine.InputSystem;  // novo sistema de input do Unity: Keyboard, Mouse (o projeto usa só este)
+using UnityEngine.EventSystems; // EventSystem: sabe se o rato está por cima da interface
 
 // Um "namespace" agrupa as nossas classes para não se confundirem com outras do mesmo nome.
 namespace Viana
@@ -102,7 +103,10 @@ namespace Viana
             // wasPressedThisFrame é verdadeiro só no frame em que a tecla foi carregada (um "clique", não "mantido").
             // O POIManager corre ANTES deste script: se o clique abriu um POI, a linha acima já terminou o Update.
             if (teclado.escapeKey.wasPressedThisFrame) PrenderCursor(false);
-            if (rato != null && rato.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+            // Um clique em cima de um botão do ecrã (lista, elevador) não prende o cursor,
+            // senão o rato saltava para o centro e o botão não chegava a ser clicado.
+            bool emCimaDaInterface = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            if (rato != null && rato.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked && !emCimaDaInterface)
                 PrenderCursor(true);
 
             // Guardamos se o cursor está preso. Só se olha com o rato quando está preso.
@@ -162,6 +166,13 @@ namespace Viana
             // Move() desloca o jogador, mas PARA nas paredes e sobe/desce pequenos degraus (stepOffset).
             // Multiplicar por Time.deltaTime converte "metros por segundo" em "metros neste frame".
             controlador.Move(movimento * Time.deltaTime);
+        }
+
+        // Volta a câmara à horizontal (usado depois do teletransporte da lista de POIs).
+        public void OlharEmFrente()
+        {
+            inclinacao = 0f;
+            if (camara != null) camara.localRotation = Quaternion.identity;
         }
 
         // Método auxiliar: prende ou liberta o cursor.

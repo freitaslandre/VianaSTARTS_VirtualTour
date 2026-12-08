@@ -46,6 +46,20 @@ namespace Viana
                 "W A S D: andar\nRato: olhar à volta\nBotão esquerdo na esfera: abrir um ponto de interesse\nP: pausa\nEsc: libertar o cursor",
                 "W A S D: walk\nMouse: look around\nLeft click on a sphere: open a point of interest\nP: pause\nEsc: release the cursor" } },
             { "tutorial.continuar", new[] { "Continuar", "Continue" } },
+
+            // ----- Elevador -----
+            { "elevador.subir",    new[] { "Subir", "Go up" } },
+            { "elevador.descer",   new[] { "Descer", "Go down" } },
+            { "elevador.chamar",   new[] { "Chamar o elevador", "Call the lift" } },
+
+            // ----- Lista de pontos de interesse (RF03) -----
+            { "lista.titulo",      new[] { "Pontos de interesse", "Points of interest" } },
+            { "lista.abrir",       new[] { "Lista (M)", "List (M)" } },
+            { "lista.visitado",    new[] { "visitado", "visited" } },
+            { "tema.arquitetura",  new[] { "Arquitetura e Património", "Architecture and Heritage" } },
+            { "tema.programa",     new[] { "Programa Funcional", "Functional Programme" } },
+            { "tema.construtivas", new[] { "Soluções Construtivas", "Construction Solutions" } },
+            { "tema.inovacao",     new[] { "Inovação", "Innovation" } },
         };
 
         // Devolve o texto da chave no idioma atual. Se a chave não existir, mostra-a entre [ ].
