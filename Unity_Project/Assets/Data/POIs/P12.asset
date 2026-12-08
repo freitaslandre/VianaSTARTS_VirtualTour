@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530df08eb3c10bf4c8f59f91f2a79a6c, type: 3}
+  m_Name: P12
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.POIData
+  id: P12
+  titulo: Madeira e Acabamentos Interiores
+  tema: "Solu\xE7\xF5es Construtivas"
+  resumo: 'Madeira e acabamentos interiores (ARQ 041). [a confirmar]'
+  texto: "Madeira e acabamentos interiores (folha ARQ 041).\n\n[a confirmar: esp\xE9cies
+    de madeira e acabamentos.]"
+  imagens: []
+  legendas: []
+  video: {fileID: 0}
+  raioAtivacao: 3
