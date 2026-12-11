@@ -26,6 +26,14 @@ namespace Viana
         // Botão "Exploração Livre": carrega a cena do jogo.
         public void IniciarExploracaoLivre()
         {
+            ModoJogoManager.ModoEscolhido = ModoJogo.ExploracaoLivre;
+            SceneManager.LoadScene(cenaDoJogo);
+        }
+
+        // Botão "Navegação por Setas": carrega a cena do jogo no modo de setas (ver NavegacaoSetas).
+        public void IniciarNavegacaoSetas()
+        {
+            ModoJogoManager.ModoEscolhido = ModoJogo.NavegacaoSetas;
             SceneManager.LoadScene(cenaDoJogo);
         }
 

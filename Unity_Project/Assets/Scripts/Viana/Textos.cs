@@ -20,6 +20,7 @@ namespace Viana
             { "menu.titulo",       new[] { "Viana S+T+ARTS Center", "Viana S+T+ARTS Center" } },
             { "menu.subtitulo",    new[] { "Visita virtual 3D", "3D virtual tour" } },
             { "menu.livre",        new[] { "Exploração Livre", "Free Exploration" } },
+            { "menu.setas",        new[] { "Navegação por Setas", "Arrow Navigation" } },
             { "menu.guiada",       new[] { "Visita Guiada", "Guided Tour" } },
             { "menu.embreve",      new[] { "Em breve", "Coming soon" } },
             { "menu.definicoes",   new[] { "Definições", "Settings" } },

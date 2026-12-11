@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2526633882862929975
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6548586251489448992}
+  - component: {fileID: 6158738190452953640}
+  - component: {fileID: 3037352205846019789}
+  m_Layer: 0
+  m_Name: ModoJogo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6548586251489448992
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526633882862929975}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6158738190452953640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526633882862929975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b83da25ae108ec641ae888db015bab68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.ModoJogoManager
+  modoPorOmissao: 0
+  teclaAlternar: 95
+  jogador: {fileID: 0}
+  navegacaoSetas: {fileID: 0}
+--- !u!114 &3037352205846019789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526633882862929975}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307a57328982baa49a2d08b202209385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.NavegacaoSetas
+  rede: {fileID: 0}
+  jogador: {fileID: 0}
+  camara: {fileID: 0}
+  materialSeta: {fileID: 2100000, guid: 61c94566af408374c93cbdf620e05fd0, type: 2}
+  distanciaSeta: 1.8
+  tamanhoSeta: 1
+  corSeta: {r: 1, g: 1, b: 1, a: 1}
+  corRealce: {r: 0.1, g: 0.5, b: 0.9, a: 1}
+  corContorno: {r: 0, g: 0, b: 0, a: 1}
+  duracaoMinima: 0.5
+  duracaoMaxima: 1
+  velocidadeDeslize: 6
+  limiteVertical: 85
+  fatorToque: 1.5
+  anguloEsquecerEscolha: 40
