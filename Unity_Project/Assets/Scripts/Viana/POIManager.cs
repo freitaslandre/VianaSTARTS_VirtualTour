@@ -87,6 +87,8 @@ namespace Viana
         public bool PainelAberto { get { return JanelaAberta; } }
         // Verdadeiro no frame em que acabou de se fechar uma janela.
         public bool FechouNesteFrame { get { return frameFecho == Time.frameCount; } }
+        // Verdadeiro se o POI com este id já conta como visitado (o Minimapa usa isto para mudar a cor).
+        public bool FoiVisitado(string id) { return id != null && visitados.Contains(id); }
 
         // Cursor preso ao centro do ecrã? (No telemóvel não há cursor, por isso conta sempre como "livre".)
         static bool CursorPreso()
