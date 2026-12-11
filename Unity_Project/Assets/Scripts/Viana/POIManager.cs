@@ -345,6 +345,20 @@ namespace Viana
             MostrarImagem();
         }
 
+        // ---------- Abrir por código (Visita Guiada) ----------
+
+        // Abre o cartão de um POI sem ser preciso clicar no marcador (a Visita Guiada usa isto ao chegar
+        // a uma paragem). Segue as mesmas regras de um clique: tem de se estar na zona de ativação (RN01),
+        // o jogo pára (RN02) e conta como visitado ao fechar, se esteve aberto tempo suficiente (RN03).
+        // Devolve verdadeiro se o cartão ficou aberto.
+        public bool AbrirCartaoDe(POITrigger poi)
+        {
+            if (poi == null) return false;
+            if (JanelaAberta) Fechar();  // fecha o que estiver aberto (e conta-o, se for o caso)
+            AbrirCartao(poi);
+            return CartaoAberto;
+        }
+
         // ---------- Mantidos por compatibilidade com o POITrigger ----------
         // Já não são precisos: a distância ao POI é medida no momento do clique.
         public void PoiAoAlcance(POITrigger poi) { }

@@ -47,6 +47,18 @@ namespace Viana
                 "W A S D: andar\nRato: olhar à volta\nBotão esquerdo na esfera: abrir um ponto de interesse\nP: pausa\nEsc: libertar o cursor",
                 "W A S D: walk\nMouse: look around\nLeft click on a sphere: open a point of interest\nP: pause\nEsc: release the cursor" } },
             { "tutorial.continuar", new[] { "Continuar", "Continue" } },
+
+            // ----- Visita Guiada (E07) -----
+            { "visita.anterior",   new[] { "Anterior", "Previous" } },
+            { "visita.seguinte",   new[] { "Seguinte", "Next" } },
+            { "visita.pausar",     new[] { "Pausar", "Pause" } },
+            { "visita.retomar",    new[] { "Retomar", "Resume" } },
+            { "visita.sair",       new[] { "Sair", "Exit" } },
+            { "visita.progresso",  new[] { "Paragem {0} de {1}", "Stop {0} of {1}" } },  // {0} = número, {1} = total
+            { "visita.concluida",  new[] { "Visita concluída", "Tour complete" } },
+            { "visita.recomecar",  new[] { "Recomeçar", "Restart" } },
+            { "visita.livre",      new[] { "Exploração Livre", "Free Exploration" } },
+            { "visita.entradasul", new[] { "Entrada sul", "South entrance" } },
         };
 
         // Devolve o texto da chave no idioma atual. Se a chave não existir, mostra-a entre [ ].

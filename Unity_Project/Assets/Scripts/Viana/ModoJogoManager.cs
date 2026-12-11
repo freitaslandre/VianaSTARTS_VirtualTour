@@ -3,14 +3,15 @@
 // Decide em que MODO DE JOGO se está na cena do jogo:
 //   - Exploração Livre : andar à vontade com W A S D (JogadorSimples). É o modo de sempre.
 //   - Navegação por Setas : saltar entre pontos com setas no chão (NavegacaoSetas).
-//   - Visita Guiada : ainda não existe (fica preparado; por agora comporta-se como a Exploração Livre).
+//   - Visita Guiada : a câmara anda sozinha entre paragens nos POIs (VisitaGuiada).
 //
 // Como se liga ao Unity:
 //   - Está no prefab Assets/Prefabs/ModoJogo.prefab (há UMA instância na SampleScene),
-//     junto com o script NavegacaoSetas (que começa desligado).
+//     junto com os scripts NavegacaoSetas e VisitaGuiada (que começam desligados).
 //   - O menu inicial escolhe o modo (ModoJogoManager.ModoEscolhido) antes de carregar a cena.
 //     Se se der Play diretamente na SampleScene, usa-se o "modo por omissão" do Inspector.
 //   - Tecla F2: alterna entre Exploração Livre e Navegação por Setas (para testar).
+//   - Tecla F3: inicia (ou recomeça) a Visita Guiada (para testar).
 // ============================================================================
 
 using System;
@@ -74,9 +75,13 @@ namespace Viana
         [Tooltip("Tecla que alterna entre Exploração Livre e Navegação por Setas")]
         public Key teclaAlternar = Key.F2;
 
+        [Tooltip("Tecla que inicia (ou recomeça) a Visita Guiada")]
+        public Key teclaVisita = Key.F3;
+
         [Header("Ligacoes (vazio = procura na cena)")]
         public JogadorSimples jogador;
         public NavegacaoSetas navegacaoSetas;
+        public VisitaGuiada visitaGuiada;
 
         // ---------------- Estado ----------------
 
@@ -94,6 +99,8 @@ namespace Viana
             if (jogador == null) jogador = FindFirstObjectByType<JogadorSimples>();
             if (navegacaoSetas == null) navegacaoSetas = GetComponent<NavegacaoSetas>();
             if (navegacaoSetas != null) navegacaoSetas.enabled = false;  // só se liga no modo de setas
+            if (visitaGuiada == null) visitaGuiada = GetComponent<VisitaGuiada>();
+            if (visitaGuiada != null) visitaGuiada.enabled = false;      // só se liga na Visita Guiada
         }
 
         void OnDestroy()
@@ -110,35 +117,41 @@ namespace Viana
         void Update()
         {
             Keyboard teclado = Keyboard.current;
-            if (teclado == null || !teclado[teclaAlternar].wasPressedThisFrame) return;
+            if (teclado == null) return;
+            bool alternar = teclado[teclaAlternar].wasPressedThisFrame;
+            bool visita = teclado[teclaVisita].wasPressedThisFrame;
+            if (!alternar && !visita) return;
 
             // Com um cartão ou painel de POI aberto, não se muda de modo.
             if (POIManager.Instance != null && POIManager.Instance.JanelaAberta) return;
 
-            MudarModo(ModoAtual == ModoJogo.NavegacaoSetas ? ModoJogo.ExploracaoLivre : ModoJogo.NavegacaoSetas);
+            if (visita) MudarModo(ModoJogo.VisitaGuiada);
+            else MudarModo(ModoAtual == ModoJogo.NavegacaoSetas ? ModoJogo.ExploracaoLivre : ModoJogo.NavegacaoSetas);
         }
 
-        // Muda de modo: liga o script de controlo certo e desliga o outro.
+        // Muda de modo: liga o script de controlo certo e desliga os outros.
+        // Pedir a Visita Guiada estando já nela recomeça-a do início.
         public void MudarModo(ModoJogo modo)
         {
-            if (modo == ModoJogo.VisitaGuiada)
-                Debug.Log("[Modo] A Visita Guiada ainda não está feita: por agora funciona como a Exploração Livre.");
+            if (modo == ModoJogo.VisitaGuiada && visitaGuiada == null)
+            {
+                Debug.LogWarning("[Modo] Falta o script VisitaGuiada no ModoJogo: fica a Exploração Livre.");
+                modo = ModoJogo.ExploracaoLivre;
+            }
 
             ModoAtual = modo;
             bool setas = modo == ModoJogo.NavegacaoSetas && navegacaoSetas != null;
+            bool guiada = modo == ModoJogo.VisitaGuiada;
 
             // A ordem importa: primeiro desliga-se o modo que sai (devolve o cursor, a câmara...),
-            // depois liga-se o que entra (volta a prender o cursor).
-            if (setas)
-            {
-                if (jogador != null) jogador.enabled = false;
-                navegacaoSetas.enabled = true;
-            }
-            else
-            {
-                if (navegacaoSetas != null) navegacaoSetas.enabled = false;
-                if (jogador != null) jogador.enabled = true;
-            }
+            // depois liga-se o que entra (prende ou liberta o cursor, conforme o modo).
+            if (jogador != null && (setas || guiada)) jogador.enabled = false;
+            if (navegacaoSetas != null && !setas) navegacaoSetas.enabled = false;
+            if (visitaGuiada != null && (!guiada || visitaGuiada.enabled)) visitaGuiada.enabled = false;  // desligar e voltar a ligar = recomeçar
+
+            if (setas) navegacaoSetas.enabled = true;
+            else if (guiada) visitaGuiada.enabled = true;
+            else if (jogador != null) jogador.enabled = true;
 
             Debug.Log("[Modo] " + modo);
             if (AoMudarModo != null) AoMudarModo(modo);

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6548586251489448992}
   - component: {fileID: 6158738190452953640}
   - component: {fileID: 3037352205846019789}
+  - component: {fileID: 2170923209075699758}
   m_Layer: 0
   m_Name: ModoJogo
   m_TagString: Untagged
@@ -47,8 +48,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Viana.ModoJogoManager
   modoPorOmissao: 0
   teclaAlternar: 95
+  teclaVisita: 96
   jogador: {fileID: 0}
   navegacaoSetas: {fileID: 0}
+  visitaGuiada: {fileID: 2170923209075699758}
 --- !u!114 &3037352205846019789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76,3 +79,43 @@ MonoBehaviour:
   limiteVertical: 85
   fatorToque: 1.5
   anguloEsquecerEscolha: 40
+--- !u!114 &2170923209075699758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2526633882862929975}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8252abddd0b6f749886b5ebd7fadbde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.VisitaGuiada
+  paragens:
+  - poiId: 
+    pontoId: N042
+    chaveNome: visita.entradasul
+    olhar: {x: -8, y: 0}
+  - poiId: P04
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P05
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P01
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  rede: {fileID: 0}
+  jogador: {fileID: 0}
+  camara: {fileID: 0}
+  ui: {fileID: 0}
+  velocidade: 2.2
+  distanciaSuavizar: 1.5
+  distanciaOlharFrente: 1.6
+  tempoCurva: 0.35
+  tempoVirarParaPoi: 0.45
+  limiteVertical: 85
+  fatorToque: 1.5

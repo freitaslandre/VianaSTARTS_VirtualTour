@@ -26,14 +26,32 @@ namespace Viana
         // Botão "Exploração Livre": carrega a cena do jogo.
         public void IniciarExploracaoLivre()
         {
-            ModoJogoManager.ModoEscolhido = ModoJogo.ExploracaoLivre;
-            SceneManager.LoadScene(cenaDoJogo);
+            CarregarJogo(ModoJogo.ExploracaoLivre);
         }
 
         // Botão "Navegação por Setas": carrega a cena do jogo no modo de setas (ver NavegacaoSetas).
         public void IniciarNavegacaoSetas()
         {
-            ModoJogoManager.ModoEscolhido = ModoJogo.NavegacaoSetas;
+            CarregarJogo(ModoJogo.NavegacaoSetas);
+        }
+
+        // Botão "Visita Guiada": carrega a cena do jogo no modo de visita guiada (ver VisitaGuiada).
+        public void IniciarVisitaGuiada()
+        {
+            CarregarJogo(ModoJogo.VisitaGuiada);
+        }
+
+        // Guarda o modo escolhido e carrega a cena do jogo.
+        // Se a cena não estiver na lista de cenas da build, avisa na Consola em vez de falhar em silêncio.
+        void CarregarJogo(ModoJogo modo)
+        {
+            if (!Application.CanStreamedLevelBeLoaded(cenaDoJogo))
+            {
+                Debug.LogError("[Menu] A cena \"" + cenaDoJogo + "\" não está na lista de cenas da build " +
+                               "(File > Build Profiles > Scene List). Junta-a, a seguir à MenuInicial.", this);
+                return;
+            }
+            ModoJogoManager.ModoEscolhido = modo;
             SceneManager.LoadScene(cenaDoJogo);
         }
 
