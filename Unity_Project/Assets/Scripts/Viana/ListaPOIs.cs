@@ -3,7 +3,7 @@
 // O menu dos pontos de interesse (RF03): lista os POIs por tema, marca os já
 // visitados e, ao clicar num, leva o jogador para junto dele (teletransporte).
 //
-// Abre-se com a tecla M ou com o botão no canto do ecrã. Fecha-se com M, Esc
+// Abre-se com a tecla L ou com o botão no canto do ecrã. Fecha-se com L, Esc
 // ou o botão "Fechar".
 //
 // A lista é construída por código a partir dos POIs que existem na cena: se se
@@ -16,7 +16,7 @@
 using System.Collections.Generic;  // List
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;     // Keyboard: teclas M e Esc
+using UnityEngine.InputSystem;     // Keyboard: teclas L e Esc
 using UnityEngine.UI;              // Button
 
 namespace Viana
@@ -58,7 +58,7 @@ namespace Viana
             Keyboard teclado = Keyboard.current;
             if (teclado == null) return;
 
-            if (teclado.mKey.wasPressedThisFrame) { if (Aberta) Fechar(); else Abrir(); }
+            if (teclado.lKey.wasPressedThisFrame) { if (Aberta) Fechar(); else Abrir(); }
             else if (Aberta && teclado.escapeKey.wasPressedThisFrame) Fechar();
         }
 
@@ -165,6 +165,11 @@ namespace Viana
                 Debug.LogWarning("[ListaPOIs] " + poi.name + " não tem o filho 'Chegada'.", poi);
                 return;
             }
+
+            // Na Visita Guiada ou na Navegação por Setas é outro script que move o jogador.
+            // Por isso, escolher um ponto na lista passa primeiro para a Exploração Livre.
+            ModoJogoManager modos = ModoJogoManager.Instance;
+            if (modos != null && modos.ModoAtual != ModoJogo.ExploracaoLivre) modos.MudarModo(ModoJogo.ExploracaoLivre);
 
             // Um CharacterController ignora mudanças diretas de posição: desliga-se um instante.
             CharacterController controlador = jogador.GetComponent<CharacterController>();

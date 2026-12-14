@@ -20,6 +20,7 @@ namespace Viana
             { "menu.titulo",       new[] { "Viana S+T+ARTS Center", "Viana S+T+ARTS Center" } },
             { "menu.subtitulo",    new[] { "Visita virtual 3D", "3D virtual tour" } },
             { "menu.livre",        new[] { "Exploração Livre", "Free Exploration" } },
+            { "menu.setas",        new[] { "Navegação por Setas", "Arrow Navigation" } },
             { "menu.guiada",       new[] { "Visita Guiada", "Guided Tour" } },
             { "menu.embreve",      new[] { "Em breve", "Coming soon" } },
             { "menu.definicoes",   new[] { "Definições", "Settings" } },
@@ -54,12 +55,24 @@ namespace Viana
 
             // ----- Lista de pontos de interesse (RF03) -----
             { "lista.titulo",      new[] { "Pontos de interesse", "Points of interest" } },
-            { "lista.abrir",       new[] { "Lista (M)", "List (M)" } },
+            { "lista.abrir",       new[] { "Lista (L)", "List (L)" } },
             { "lista.visitado",    new[] { "visitado", "visited" } },
             { "tema.arquitetura",  new[] { "Arquitetura e Património", "Architecture and Heritage" } },
             { "tema.programa",     new[] { "Programa Funcional", "Functional Programme" } },
             { "tema.construtivas", new[] { "Soluções Construtivas", "Construction Solutions" } },
             { "tema.inovacao",     new[] { "Inovação", "Innovation" } },
+
+            // ----- Visita Guiada (E07) -----
+            { "visita.anterior",   new[] { "Anterior", "Previous" } },
+            { "visita.seguinte",   new[] { "Seguinte", "Next" } },
+            { "visita.pausar",     new[] { "Pausar", "Pause" } },
+            { "visita.retomar",    new[] { "Retomar", "Resume" } },
+            { "visita.sair",       new[] { "Sair", "Exit" } },
+            { "visita.progresso",  new[] { "Paragem {0} de {1}", "Stop {0} of {1}" } },  // {0} = número, {1} = total
+            { "visita.concluida",  new[] { "Visita concluída", "Tour complete" } },
+            { "visita.recomecar",  new[] { "Recomeçar", "Restart" } },
+            { "visita.livre",      new[] { "Exploração Livre", "Free Exploration" } },
+            { "visita.entradasul", new[] { "Entrada sul", "South entrance" } },
         };
 
         // Devolve o texto da chave no idioma atual. Se a chave não existir, mostra-a entre [ ].

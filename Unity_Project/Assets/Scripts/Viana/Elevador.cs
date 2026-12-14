@@ -80,6 +80,9 @@ namespace Viana
 
             if (aMover) { MostrarBotao(null); Mover(); return; }
 
+            // Na Visita Guiada e na Navegação por Setas o elevador não se usa à mão.
+            if (ModoJogoManager.Instance != null && ModoJogoManager.Instance.ModoAtual != ModoJogo.ExploracaoLivre) { MostrarBotao(null); return; }
+
             // Há alguma coisa a fazer? (subir, descer, chamar ou nada)
             float novoDestino;
             string acao = AcaoPossivel(out novoDestino);

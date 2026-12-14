@@ -89,6 +89,8 @@ namespace Viana
         public bool PainelAberto { get { return JanelaAberta; } }
         // Verdadeiro no frame em que acabou de se fechar uma janela.
         public bool FechouNesteFrame { get { return frameFecho == Time.frameCount; } }
+        // Verdadeiro se o POI com este id já conta como visitado (o Minimapa usa isto para mudar a cor).
+        public bool FoiVisitado(string id) { return id != null && visitados.Contains(id); }
 
         // Cursor preso ao centro do ecrã? (No telemóvel não há cursor, por isso conta sempre como "livre".)
         static bool CursorPreso()
@@ -155,12 +157,6 @@ namespace Viana
         {
             ListaAberta = aberta;
             if (!aberta) frameFecho = Time.frameCount;  // o clique ou tecla que fechou não conta para mais nada
-        }
-
-        // Este POI já foi visitado? (usado pela lista de POIs)
-        public bool FoiVisitado(string id)
-        {
-            return visitados.Contains(id);
         }
 
         void Update()
@@ -359,6 +355,20 @@ namespace Viana
             if (abertoAgora == null || abertoAgora.imagens == null || abertoAgora.imagens.Length == 0) return;
             indiceImagem = (indiceImagem + 1) % abertoAgora.imagens.Length;  // % volta ao início depois da última
             MostrarImagem();
+        }
+
+        // ---------- Abrir por código (Visita Guiada) ----------
+
+        // Abre o cartão de um POI sem ser preciso clicar no marcador (a Visita Guiada usa isto ao chegar
+        // a uma paragem). Segue as mesmas regras de um clique: tem de se estar na zona de ativação (RN01),
+        // o jogo pára (RN02) e conta como visitado ao fechar, se esteve aberto tempo suficiente (RN03).
+        // Devolve verdadeiro se o cartão ficou aberto.
+        public bool AbrirCartaoDe(POITrigger poi)
+        {
+            if (poi == null) return false;
+            if (JanelaAberta) Fechar();  // fecha o que estiver aberto (e conta-o, se for o caso)
+            AbrirCartao(poi);
+            return CartaoAberto;
         }
 
         // ---------- Mantidos por compatibilidade com o POITrigger ----------
