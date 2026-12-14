@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530df08eb3c10bf4c8f59f91f2a79a6c, type: 3}
+  m_Name: P14
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.POIData
+  id: P14
+  titulo: "Pilastras, Coruch\xE9us e Letreiro"
+  tema: "Arquitetura e Patrim\xF3nio"
+  resumo: 'Elementos da fachada nascente. [a confirmar]'
+  texto: "Pilastras, coruch\xE9us e letreiro da fachada nascente.\n\n[a confirmar:
+    elementos originais e restauro.]"
+  imagens: []
+  legendas: []
+  video: {fileID: 0}
+  raioAtivacao: 5

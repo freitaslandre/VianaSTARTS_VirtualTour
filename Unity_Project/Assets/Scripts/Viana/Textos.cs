@@ -48,6 +48,20 @@ namespace Viana
                 "W A S D: walk\nMouse: look around\nLeft click on a sphere: open a point of interest\nP: pause\nEsc: release the cursor" } },
             { "tutorial.continuar", new[] { "Continuar", "Continue" } },
 
+            // ----- Elevador -----
+            { "elevador.subir",    new[] { "Subir", "Go up" } },
+            { "elevador.descer",   new[] { "Descer", "Go down" } },
+            { "elevador.chamar",   new[] { "Chamar o elevador", "Call the lift" } },
+
+            // ----- Lista de pontos de interesse (RF03) -----
+            { "lista.titulo",      new[] { "Pontos de interesse", "Points of interest" } },
+            { "lista.abrir",       new[] { "Lista (L)", "List (L)" } },
+            { "lista.visitado",    new[] { "visitado", "visited" } },
+            { "tema.arquitetura",  new[] { "Arquitetura e Património", "Architecture and Heritage" } },
+            { "tema.programa",     new[] { "Programa Funcional", "Functional Programme" } },
+            { "tema.construtivas", new[] { "Soluções Construtivas", "Construction Solutions" } },
+            { "tema.inovacao",     new[] { "Inovação", "Innovation" } },
+
             // ----- Visita Guiada (E07) -----
             { "visita.anterior",   new[] { "Anterior", "Previous" } },
             { "visita.seguinte",   new[] { "Seguinte", "Next" } },

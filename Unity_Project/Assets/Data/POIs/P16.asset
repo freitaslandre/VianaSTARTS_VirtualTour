@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530df08eb3c10bf4c8f59f91f2a79a6c, type: 3}
+  m_Name: P16
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.POIData
+  id: P16
+  titulo: "Escada Exterior e Acesso ao Terra\xE7o"
+  tema: Programa Funcional
+  resumo: "Escada exterior norte, de acesso ao terra\xE7o. [a confirmar]"
+  texto: "Escada exterior norte, que d\xE1 acesso ao terra\xE7o.\n\n[a confirmar:
+    materiais e condi\xE7\xF5es de uso.]"
+  imagens: []
+  legendas: []
+  video: {fileID: 0}
+  raioAtivacao: 5
