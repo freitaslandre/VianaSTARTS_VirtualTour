@@ -17,7 +17,7 @@
 //   - Clicar numa seta (com a mira, ou com o ponteiro se o cursor estiver livre / toque): vai para lá.
 //   - Teclado: setas esquerda/direita escolhem a seta (fica realçada); seta para cima avança.
 //     Sem escolha, fica realçada a seta mais alinhada com a direção para onde se olha.
-//   - Esc liberta o cursor; um clique (fora das setas) volta a prendê-lo.
+//   - Esc / P abrem o menu de pausa (MenuPausa); se o cursor ficar livre, um clique (fora das setas) volta a prendê-lo.
 //   - Com o cartão ou o painel de um POI aberto, as setas desaparecem e não respondem.
 // ============================================================================
 
@@ -186,12 +186,11 @@ namespace Viana
             bool janela = pois != null && (pois.JanelaAberta || pois.FechouNesteFrame);
             if (raizSetas != null) raizSetas.gameObject.SetActive(!janela && !aDeslizar);
             if (janela) { aArrastar = false; return; }
+            // Com o menu de pausa aberto (ou no frame em que fechou), não se olha nem se clica nas setas.
+            if (MenuPausa.Bloqueia) { aArrastar = false; return; }
 
             Keyboard teclado = Keyboard.current;
             Mouse rato = Mouse.current;
-
-            // --- Cursor: Esc liberta (como na Exploração Livre) ---
-            if (teclado != null && teclado.escapeKey.wasPressedThisFrame) PrenderCursor(false);
 
             Olhar(rato);
 

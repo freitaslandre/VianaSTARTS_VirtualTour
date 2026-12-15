@@ -86,6 +86,7 @@ namespace Viana
             // Se há uma janela de POI aberta (ou acabou de fechar), o clique é dela.
             POIManager pois = POIManager.Instance;
             if (pois != null && (pois.JanelaAberta || pois.FechouNesteFrame)) return false;
+            if (MenuPausa.Bloqueia) return false;  // menu de pausa aberto
 
             Pointer ponteiro = Pointer.current;
             if (ponteiro == null || !ponteiro.press.wasPressedThisFrame) return false;

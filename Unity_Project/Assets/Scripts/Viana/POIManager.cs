@@ -169,6 +169,8 @@ namespace Viana
 
             // Com a lista aberta, quem trata das teclas e dos cliques é o ListaPOIs.
             if (ListaAberta) return;
+            // Com o menu de pausa aberto (ou no frame em que fechou), os cliques são da pausa.
+            if (MenuPausa.Bloqueia) return;
 
             // Esc fecha tudo.
             Keyboard teclado = Keyboard.current;

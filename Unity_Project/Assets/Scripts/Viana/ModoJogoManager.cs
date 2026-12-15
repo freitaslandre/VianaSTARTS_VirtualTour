@@ -122,8 +122,9 @@ namespace Viana
             bool visita = teclado[teclaVisita].wasPressedThisFrame;
             if (!alternar && !visita) return;
 
-            // Com um cartão ou painel de POI aberto, não se muda de modo.
+            // Com um cartão ou painel de POI aberto, ou com o menu de pausa, não se muda de modo pelas teclas.
             if (POIManager.Instance != null && POIManager.Instance.JanelaAberta) return;
+            if (MenuPausa.Bloqueia) return;
 
             if (visita) MudarModo(ModoJogo.VisitaGuiada);
             else MudarModo(ModoAtual == ModoJogo.NavegacaoSetas ? ModoJogo.ExploracaoLivre : ModoJogo.NavegacaoSetas);

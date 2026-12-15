@@ -77,6 +77,7 @@ namespace Viana
         {
             // Com uma janela aberta (POI ou lista) o elevador não faz nada.
             if (POIManager.Instance != null && POIManager.Instance.JanelaAberta) { MostrarBotao(null); return; }
+            if (MenuPausa.Bloqueia) return;  // menu de pausa aberto: a tecla E não faz nada
 
             if (aMover) { MostrarBotao(null); Mover(); return; }
 

@@ -24,7 +24,8 @@ namespace Viana
 {
     /// <summary>
     /// Controlador de primeira pessoa PROVISÓRIO (até se importar o Starter Assets - First Person).
-    /// Desktop: W A S D para andar, rato para olhar, Esc liberta o cursor, clique volta a prendê-lo.
+    /// Desktop: W A S D para andar, rato para olhar. Esc / P abrem o menu de pausa (MenuPausa), que liberta o cursor;
+    /// se o cursor ficar livre (ex.: no browser), um clique no cenário volta a prendê-lo.
     /// Não tem joystick virtual para Android (fica para depois).
     /// Requer um CharacterController e uma câmara filha (olhos a 1,6 m).
     /// </summary>
@@ -98,11 +99,12 @@ namespace Viana
             // o POIManager é que manda no cursor e no Esc. Sem esta linha, o primeiro clique num botão
             // do painel voltava a prender o cursor e já não se conseguia clicar mais.
             if (POIManager.Instance != null && (POIManager.Instance.JanelaAberta || POIManager.Instance.FechouNesteFrame)) return;
+            // Com o menu de pausa aberto (ou no frame em que fechou) o jogador não anda nem olha.
+            if (MenuPausa.Bloqueia) return;
 
-            // --- Cursor: Esc liberta, clique volta a prender ---
+            // --- Cursor: o Esc agora abre a pausa (MenuPausa). Um clique no cenário volta a prender o cursor ---
             // wasPressedThisFrame é verdadeiro só no frame em que a tecla foi carregada (um "clique", não "mantido").
             // O POIManager corre ANTES deste script: se o clique abriu um POI, a linha acima já terminou o Update.
-            if (teclado.escapeKey.wasPressedThisFrame) PrenderCursor(false);
             // Um clique em cima de um botão do ecrã (lista, elevador) não prende o cursor,
             // senão o rato saltava para o centro e o botão não chegava a ser clicado.
             bool emCimaDaInterface = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();

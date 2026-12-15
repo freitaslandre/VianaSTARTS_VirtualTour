@@ -20,8 +20,8 @@
 // Ordem das paragens: lista "paragens" no Inspector. Mais tarde pode vir do Supabase
 // (tabelas visita / paragem_visita): basta chamar DefinirParagens(...) com a lista lida.
 //
-// Controlos: → Seguinte, ← Anterior, Espaço Pausar/Retomar, Esc Sair (para a Exploração Livre;
-// com um cartão aberto, o primeiro Esc só fecha o cartão).
+// Controlos: → Seguinte, ← Anterior, Espaço Pausar/Retomar. Esc / P abrem o menu de pausa (MenuPausa),
+// onde se pode mudar de modo (com um cartão aberto, o primeiro Esc só fecha o cartão).
 // ============================================================================
 
 using System;
@@ -262,6 +262,9 @@ namespace Viana
 
         void Update()
         {
+            // Com o menu de pausa aberto (ou no frame em que fechou), a visita não reage a nada.
+            if (MenuPausa.Bloqueia) return;
+
             Teclado();
             if (!entrou) return;  // o teclado pode ter feito sair da visita
 
@@ -278,13 +281,9 @@ namespace Viana
             Keyboard teclado = Keyboard.current;
             if (teclado == null) return;
 
-            // Esc: sai da visita. Mas, se havia um cartão aberto, este Esc só serve para o fechar
-            // (o POIManager corre antes e já o fechou neste frame); um segundo Esc sai.
-            if (teclado.escapeKey.wasPressedThisFrame)
-            {
-                if (POIManager.Instance == null || !POIManager.Instance.FechouNesteFrame) Sair();
-                return;
-            }
+            // O Esc já não sai da visita: abre o menu de pausa (MenuPausa), que tem o botão Exploração Livre.
+            // Com um cartão aberto, o Esc fecha o cartão (POIManager); neste frame não se faz mais nada.
+            if (teclado.escapeKey.wasPressedThisFrame) return;
             if (teclado.rightArrowKey.wasPressedThisFrame) Seguinte();
             if (teclado.leftArrowKey.wasPressedThisFrame) Anterior();
             if (teclado.spaceKey.wasPressedThisFrame) PausarRetomar();
