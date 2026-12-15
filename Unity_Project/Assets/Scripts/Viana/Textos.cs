@@ -39,13 +39,16 @@ namespace Viana
             // ----- Pausa (E11) -----
             { "pausa.titulo",      new[] { "Pausa", "Paused" } },
             { "pausa.retomar",     new[] { "Retomar", "Resume" } },
-            { "pausa.menu",        new[] { "Voltar ao menu", "Back to menu" } },
+            { "pausa.continuar",   new[] { "Continuar", "Continue" } },
+            { "pausa.definicoes",  new[] { "Definições", "Settings" } },
+            { "pausa.menu",        new[] { "Menu inicial", "Main menu" } },
+            { "pausa.ajuda",       new[] { "Esc / P – Pausa", "Esc / P – Pause" } },
 
             // ----- Tutorial de controlos (E02) -----
             { "tutorial.titulo",   new[] { "Como visitar", "How to explore" } },
             { "tutorial.texto",    new[] {
-                "W A S D: andar\nRato: olhar à volta\nBotão esquerdo na esfera: abrir um ponto de interesse\nP: pausa\nEsc: libertar o cursor",
-                "W A S D: walk\nMouse: look around\nLeft click on a sphere: open a point of interest\nP: pause\nEsc: release the cursor" } },
+                "W A S D: andar\nRato: olhar à volta\nBotão esquerdo na esfera: abrir um ponto de interesse\nEsc / P: pausa",
+                "W A S D: walk\nMouse: look around\nLeft click on a sphere: open a point of interest\nEsc / P: pause" } },
             { "tutorial.continuar", new[] { "Continuar", "Continue" } },
 
             // ----- Elevador -----

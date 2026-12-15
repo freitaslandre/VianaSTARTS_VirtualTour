@@ -55,6 +55,9 @@ namespace Viana
             bool haJanela = POIManager.Instance != null && POIManager.Instance.JanelaAberta;
             if (botaoAbrir != null) botaoAbrir.SetActive(!haJanela);
 
+            // Com o menu de pausa aberto (ou no frame em que fechou), a tecla L não faz nada.
+            if (MenuPausa.Bloqueia) return;
+
             Keyboard teclado = Keyboard.current;
             if (teclado == null) return;
 
