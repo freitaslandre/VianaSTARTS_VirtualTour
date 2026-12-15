@@ -399,7 +399,7 @@ namespace Viana
         // Atualiza o texto "POIs visitados: X / N".
         void AtualizarProgresso()
         {
-            if (progressoTexto != null) progressoTexto.text = "POIs visitados: " + visitados.Count + " / " + totalPois;
+            if (progressoTexto != null) progressoTexto.text = string.Format(Textos.Obter("poi.progresso"), visitados.Count, totalPois);
         }
     }
 }

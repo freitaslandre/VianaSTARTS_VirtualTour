@@ -62,6 +62,11 @@ namespace Viana
             { "tema.construtivas", new[] { "Soluções Construtivas", "Construction Solutions" } },
             { "tema.inovacao",     new[] { "Inovação", "Innovation" } },
 
+            // ----- Painel grande do POI -----
+            { "poi.fechar",        new[] { "Fechar", "Close" } },
+            { "poi.seguinte",      new[] { "Imagem seguinte", "Next image" } },
+            { "poi.progresso",     new[] { "POIs visitados: {0} / {1}", "POIs visited: {0} / {1}" } },  // {0} = visitados, {1} = total
+
             // ----- Visita Guiada (E07) -----
             { "visita.anterior",   new[] { "Anterior", "Previous" } },
             { "visita.seguinte",   new[] { "Seguinte", "Next" } },

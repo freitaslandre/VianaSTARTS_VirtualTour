@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Aco_Laranja
+    second: {fileID: 2100000, guid: bf44cdda1d492554e9c8ab1587e897ba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Azulejo_Branco
     second: {fileID: 2100000, guid: 4981d3e479c40b143b626111e27579f8, type: 2}
   - first:
@@ -47,13 +52,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Canhamo
+    second: {fileID: 2100000, guid: e2647138b55261845b3b738c4e4010a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Conduta_Alu
     second: {fileID: 2100000, guid: bd5f474ee7929174c9726bdc4a436859, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Cortica
+    second: {fileID: 2100000, guid: 5d47abbe398082742a68236fe7342a70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Cortica_ICB
     second: {fileID: 2100000, guid: 831f5700120a42b42ad0a544438957e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Granito
+    second: {fileID: 2100000, guid: 34cd41c50b8bdbc45818399b51b2a27b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -77,6 +97,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Madeira_Painel
+    second: {fileID: 2100000, guid: 07f21783e05783e4d8bdfdeb216d22aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Moldura_Branca
     second: {fileID: 2100000, guid: 6f948c71b0407c049a3025d033ad8027, type: 2}
   - first:
@@ -97,13 +122,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Palha
+    second: {fileID: 2100000, guid: 4aebcfe1421d6fe49b1682c8dbb597ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Parede_Interior
     second: {fileID: 2100000, guid: a7913101c22ff7c4481a062b4ee7cba8, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Pedra_Cinza
-    second: {fileID: 2100000, guid: b29a9392c4077eb499b0b9d1629525d0, type: 2}
+    second: {fileID: 2100000, guid: 1c4fedfcbc61c1e40903255ea1539fce, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

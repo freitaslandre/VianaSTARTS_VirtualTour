@@ -3938,6 +3938,7 @@ GameObject:
   - component: {fileID: 228884401}
   - component: {fileID: 228884403}
   - component: {fileID: 228884402}
+  - component: {fileID: 228884404}
   m_Layer: 0
   m_Name: Texto
   m_TagString: Untagged
@@ -4064,6 +4065,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 228884400}
   m_CullTransparentMesh: 1
+--- !u!114 &228884404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228884400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ef1f2ed5680764a8a22ede772de9a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.TextoLocalizado
+  chave: poi.seguinte
 --- !u!1 &228943989
 GameObject:
   m_ObjectHideFlags: 0
@@ -18006,7 +18020,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 3
+  m_Radius: 3.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1123383675
 GameObject:
@@ -26506,6 +26520,7 @@ GameObject:
   - component: {fileID: 1747806982}
   - component: {fileID: 1747806984}
   - component: {fileID: 1747806983}
+  - component: {fileID: 1747806985}
   m_Layer: 0
   m_Name: Texto
   m_TagString: Untagged
@@ -26632,6 +26647,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1747806981}
   m_CullTransparentMesh: 1
+--- !u!114 &1747806985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747806981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ef1f2ed5680764a8a22ede772de9a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.TextoLocalizado
+  chave: poi.fechar
 --- !u!1 &1752157146
 GameObject:
   m_ObjectHideFlags: 0
