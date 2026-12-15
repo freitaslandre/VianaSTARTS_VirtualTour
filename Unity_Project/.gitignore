@@ -2,3 +2,6 @@
 [Uu]serSettings/
 .vscode/
 .vs/
+
+# Builds geradas (APK do Android, WebGL...)
+[Bb]uilds/

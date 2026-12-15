@@ -152,7 +152,7 @@ namespace Viana
 
             entrou = true;
             IrPara(rede.MaisProximo(jogador.position));
-            PrenderCursor(!Application.isMobilePlatform);
+            PrenderCursor(!ModoToque.Ativo);
         }
 
         // OnDisable: sai do modo (F2). O jogador fica no ponto onde estava e volta a poder andar.
@@ -213,7 +213,7 @@ namespace Viana
                 if (!cursorPreso && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
 
                 if (apontada != null) Avancar(apontada);
-                else if (!cursorPreso && !Application.isMobilePlatform) PrenderCursor(true);  // clique no vazio prende o cursor
+                else if (!cursorPreso && !ModoToque.Ativo) PrenderCursor(true);  // clique no vazio prende o cursor
             }
             else
             {
@@ -516,13 +516,13 @@ namespace Viana
         // Cursor preso ao centro do ecrã? (No telemóvel não há cursor.)
         static bool CursorPreso()
         {
-            return Cursor.lockState == CursorLockMode.Locked && !Application.isMobilePlatform;
+            return Cursor.lockState == CursorLockMode.Locked && !ModoToque.Ativo;
         }
 
         // Há um ecrã tátil a ser usado (telemóvel)?
         static bool Toque()
         {
-            return Touchscreen.current != null && (Application.isMobilePlatform || Mouse.current == null);
+            return Touchscreen.current != null && ModoToque.Ativo;
         }
 
         static void PrenderCursor(bool prender)

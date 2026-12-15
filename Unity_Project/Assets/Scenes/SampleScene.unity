@@ -21275,6 +21275,7 @@ GameObject:
   - component: {fileID: 1222709194}
   - component: {fileID: 1222709193}
   - component: {fileID: 1222709192}
+  - component: {fileID: 1222709195}
   m_Layer: 0
   m_Name: BotaoElevador
   m_TagString: Untagged
@@ -21396,6 +21397,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1222709190}
   m_CullTransparentMesh: 1
+--- !u!114 &1222709195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222709190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 063308aca5d8aa244b7aec2feba48873, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.AreaSegura
 --- !u!1 &1222936283
 GameObject:
   m_ObjectHideFlags: 0
@@ -21775,6 +21788,7 @@ MonoBehaviour:
   alturaSalto: 1
   sensibilidade: 0.1
   limiteVertical: 85
+  fatorToque: 1.5
   camara: {fileID: 0}
 --- !u!143 &1257945372
 CharacterController:
@@ -22727,6 +22741,7 @@ GameObject:
   - component: {fileID: 1322172201}
   - component: {fileID: 1322172200}
   - component: {fileID: 1322172199}
+  - component: {fileID: 1322172203}
   m_Layer: 0
   m_Name: BotaoLista
   m_TagString: Untagged
@@ -22848,6 +22863,18 @@ RectTransform:
   m_AnchoredPosition: {x: 116, y: -30}
   m_SizeDelta: {x: 220, y: 70}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &1322172203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322172198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 063308aca5d8aa244b7aec2feba48873, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.AreaSegura
 --- !u!1 &1333878408
 GameObject:
   m_ObjectHideFlags: 0
@@ -30416,6 +30443,7 @@ GameObject:
   - component: {fileID: 1842935016}
   - component: {fileID: 1842935015}
   - component: {fileID: 1842935014}
+  - component: {fileID: 1842935017}
   m_Layer: 0
   m_Name: Progresso
   m_TagString: Untagged
@@ -30542,6 +30570,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 800, y: 70}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1842935017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842935013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 063308aca5d8aa244b7aec2feba48873, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.AreaSegura
 --- !u!1 &1852328053
 GameObject:
   m_ObjectHideFlags: 0
@@ -34760,6 +34800,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118968953}
   m_Mesh: {fileID: 4300000, guid: e1f152ff2b77fa9449b8c8879330af32, type: 2}
+--- !u!1 &2121177056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2121177058}
+  - component: {fileID: 2121177057}
+  m_Layer: 0
+  m_Name: ControlosToque
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2121177057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2121177056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9bbd798a9779e45bb4241810f631b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Viana.ControlosToque
+  tamanhoJoystick: 280
+  tamanhoBotaoSaltar: 170
+  tamanhoBotaoUsar: 140
+  margem: 60
+  ordemCanvas: -5
+  corFundo: {r: 1, g: 1, b: 1, a: 0.18}
+  corManipulo: {r: 1, g: 1, b: 1, a: 0.55}
+  corBotao: {r: 0.08, g: 0.3, b: 0.55, a: 0.75}
+  corTexto: {r: 1, g: 1, b: 1, a: 1}
+--- !u!4 &2121177058
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2121177056}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2127447322
 GameObject:
   m_ObjectHideFlags: 0
@@ -35007,3 +35100,4 @@ SceneRoots:
   - {fileID: 360029935}
   - {fileID: 915146407}
   - {fileID: 129773338}
+  - {fileID: 2121177058}

@@ -25,6 +25,10 @@ namespace Viana
     [DefaultExecutionOrder(50)]
     public class Elevador : MonoBehaviour
     {
+        // O elevador que neste momento se pode usar (subir, descer ou chamar), ou null.
+        // O botão "Usar" dos ControlosToque chama Disponivel.Usar(), como a tecla E.
+        public static Elevador Disponivel { get; private set; }
+
         // ---------------- Campos que se ligam no Inspector ----------------
 
         [Header("Pecas do elevador")]
@@ -187,11 +191,22 @@ namespace Viana
         }
 
         // Mostra o botão com o texto da ação, ou esconde-o (acao = null).
+        // Também diz aos ControlosToque se este elevador pode ser usado (botão "Usar" no telemóvel).
         void MostrarBotao(string acao)
         {
+            if (acao != null) Disponivel = this;
+            else if (Disponivel == this) Disponivel = null;
+
             if (botaoRaiz == null) return;
             botaoRaiz.SetActive(acao != null);
-            if (acao != null && botaoTexto != null) botaoTexto.text = "E  -  " + Textos.Obter(acao);
+            // No telemóvel não há tecla E: mostra só a ação.
+            string tecla = ModoToque.Ativo ? "" : "E  -  ";
+            if (acao != null && botaoTexto != null) botaoTexto.text = tecla + Textos.Obter(acao);
+        }
+
+        void OnDisable()
+        {
+            if (Disponivel == this) Disponivel = null;
         }
     }
 }

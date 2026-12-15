@@ -31,7 +31,10 @@ namespace Viana
             { "def.idioma",        new[] { "Idioma", "Language" } },
             { "def.qualidade",     new[] { "Qualidade gráfica", "Graphics quality" } },
             { "def.volume",        new[] { "Volume", "Volume" } },
-            { "def.sensibilidade", new[] { "Sensibilidade do rato", "Mouse sensitivity" } },
+            { "def.sensibilidade", new[] { "Sensibilidade da câmara", "Camera sensitivity" } },
+            { "def.fps",           new[] { "Contador de FPS", "FPS counter" } },
+            { "def.ligado",        new[] { "Ligado", "On" } },
+            { "def.desligado",     new[] { "Desligado", "Off" } },
             { "def.fechar",        new[] { "Fechar", "Close" } },
             { "qualidade.0",       new[] { "Móvel", "Mobile" } },
             { "qualidade.1",       new[] { "Computador", "Desktop" } },
@@ -55,6 +58,11 @@ namespace Viana
             { "elevador.subir",    new[] { "Subir", "Go up" } },
             { "elevador.descer",   new[] { "Descer", "Go down" } },
             { "elevador.chamar",   new[] { "Chamar o elevador", "Call the lift" } },
+
+            // ----- Controlos de toque (telemóvel) e contador de FPS -----
+            { "toque.saltar",      new[] { "Saltar", "Jump" } },
+            { "toque.usar",        new[] { "Usar", "Use" } },
+            { "fps.texto",         new[] { "FPS {0}  (mín. {1})", "FPS {0}  (min {1})" } },  // {0} = média, {1} = mínimo
 
             // ----- Lista de pontos de interesse (RF03) -----
             { "lista.titulo",      new[] { "Pontos de interesse", "Points of interest" } },
