@@ -168,6 +168,7 @@ public static class MinimapaCriador
         rtPainel.anchorMin = rtPainel.anchorMax = rtPainel.pivot = new Vector2(1f, 1f);
         rtPainel.anchoredPosition = new Vector2(-24f, -24f);
         rtPainel.sizeDelta = new Vector2(272f, 272f);
+        painel.AddComponent<AreaSegura>();  // fora do recorte da câmara do telemóvel
         Image moldura = painel.AddComponent<Image>();
         moldura.color = new Color(0.05f, 0.06f, 0.08f, 0.9f);
         moldura.raycastTarget = false;

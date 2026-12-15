@@ -617,7 +617,7 @@ namespace Viana
         // Há um ecrã tátil a ser usado (telemóvel)?
         static bool Toque()
         {
-            return Touchscreen.current != null && (Application.isMobilePlatform || Mouse.current == null);
+            return Touchscreen.current != null && ModoToque.Ativo;
         }
     }
 }

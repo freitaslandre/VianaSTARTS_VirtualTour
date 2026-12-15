@@ -91,7 +91,7 @@ namespace Viana
             if (POIManager.Instance != null) POIManager.Instance.DefinirListaAberta(false);
             Time.timeScale = 1f;
 
-            if (cursorEstavaPreso && !Application.isMobilePlatform)
+            if (cursorEstavaPreso && !ModoToque.Ativo)
             {
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;

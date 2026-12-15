@@ -1,6 +1,7 @@
 // ============================================================================
 // PainelDefinicoes.cs
-// O painel de DEFINIÇÕES (E10): idioma, qualidade gráfica, volume e sensibilidade do rato.
+// O painel de DEFINIÇÕES (E10): idioma, qualidade gráfica, volume, sensibilidade da câmara
+// e contador de FPS.
 // Põe-se no objeto raiz do painel. Este script faz a ponte entre os botões/sliders
 // do painel e a classe Definicoes (que guarda os valores no dispositivo).
 //
@@ -26,6 +27,10 @@ namespace Viana
         [Header("Volume e sensibilidade")]
         public Slider sliderVolume;
         public Slider sliderSensibilidade;
+
+        [Header("Contador de FPS")]
+        public Button botaoFPSLigado;
+        public Button botaoFPSDesligado;
 
         [Header("Cores dos botoes de escolha")]
         public Color corAtiva = new Color(0.10f, 0.50f, 0.90f, 1f);    // o botão escolhido
@@ -80,6 +85,12 @@ namespace Viana
             Definicoes.Sensibilidade = valor;
         }
 
+        // Botões Ligado / Desligado do contador de FPS.
+        public void EscolherFPS(bool ligado)
+        {
+            Definicoes.MostrarFPS = ligado;
+        }
+
         // Botão "Fechar".
         public void Fechar()
         {
@@ -94,6 +105,10 @@ namespace Viana
             bool ingles = Definicoes.Idioma == "en";
             Pintar(botaoPortugues, !ingles);
             Pintar(botaoIngles, ingles);
+
+            bool fps = Definicoes.MostrarFPS;
+            Pintar(botaoFPSLigado, fps);
+            Pintar(botaoFPSDesligado, !fps);
 
             if (botoesQualidade != null)
                 for (int i = 0; i < botoesQualidade.Length; i++)

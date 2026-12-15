@@ -68,6 +68,7 @@ public static class VisitaGuiadaCriador
         rb.pivot = new Vector2(0.5f, 0f);
         rb.anchoredPosition = Vector2.zero;
         rb.sizeDelta = new Vector2(0f, 120f);
+        barra.AddComponent<AreaSegura>();  // fora do recorte da câmara do telemóvel
         barra.AddComponent<Image>().color = corFundo;
 
         // Progresso e nome, à esquerda.

@@ -1,7 +1,7 @@
 // ============================================================================
 // Definicoes.cs
 // Guarda as DEFINIÇÕES do jogador no dispositivo (regra RN08): idioma, volume,
-// qualidade gráfica, sensibilidade do rato e se já viu o tutorial.
+// qualidade gráfica, sensibilidade do rato/toque, contador de FPS e se já viu o tutorial.
 //
 // É uma classe "static": não está em nenhum objeto da cena, qualquer script
 // pode usá-la escrevendo Definicoes.Idioma, Definicoes.Volume, etc.
@@ -21,6 +21,7 @@ namespace Viana
         const string ChaveQualidade = "viana_qualidade";
         const string ChaveSensibilidade = "viana_sensibilidade";
         const string ChaveTutorialVisto = "viana_tutorial_visto";
+        const string ChaveMostrarFPS = "viana_mostrar_fps";
 
         // Um "event" é um aviso: quem quiser saber quando algo muda inscreve-se com "+=".
         // Os textos usam isto para se traduzirem logo que o idioma muda.
@@ -74,13 +75,26 @@ namespace Viana
             }
         }
 
-        // Sensibilidade do rato (graus por píxel). O JogadorSimples lê este valor.
+        // Sensibilidade da câmara (graus por píxel). Usada ao arrastar o dedo (JogadorSimples, Setas,
+        // Visita Guiada) e ao olhar com o rato nas Setas e na Visita Guiada.
         public static float Sensibilidade
         {
             get { return PlayerPrefs.GetFloat(ChaveSensibilidade, 0.1f); }
             set
             {
                 PlayerPrefs.SetFloat(ChaveSensibilidade, Mathf.Clamp(value, 0.02f, 0.4f));
+                PlayerPrefs.Save();
+                Avisar();
+            }
+        }
+
+        // Mostrar o contador de FPS (média e mínimo)? Desligado por omissão. Serve para as medições do relatório.
+        public static bool MostrarFPS
+        {
+            get { return PlayerPrefs.GetInt(ChaveMostrarFPS, 0) == 1; }
+            set
+            {
+                PlayerPrefs.SetInt(ChaveMostrarFPS, value ? 1 : 0);
                 PlayerPrefs.Save();
                 Avisar();
             }
@@ -102,6 +116,8 @@ namespace Viana
         {
             AudioListener.volume = Volume;
             QualitySettings.SetQualityLevel(Qualidade, true);
+            // No Android/iOS o Unity limita a 30 FPS por omissão: pede 60 para a câmara rodar com suavidade.
+            if (Application.isMobilePlatform) Application.targetFrameRate = 60;
         }
 
         // Avisa quem está inscrito em AoMudar (só chama se houver alguém inscrito).

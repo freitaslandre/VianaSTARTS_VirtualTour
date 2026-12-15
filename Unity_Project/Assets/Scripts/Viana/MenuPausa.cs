@@ -125,7 +125,7 @@ namespace Viana
 
             // O cursor deixou de estar preso sem nenhuma janela do jogo o ter pedido (ex.: Esc no browser).
             // Trocas de modo soltam e voltam a prender o cursor no mesmo frame, por isso não contam.
-            if (estavaPreso && !preso && ModoUsaCursor() && !Application.isMobilePlatform && Time.unscaledTime >= ignorarPerdaAte)
+            if (estavaPreso && !preso && ModoUsaCursor() && !ModoToque.Ativo && Time.unscaledTime >= ignorarPerdaAte)
             {
                 Debug.Log("[Pausa] O cursor foi libertado fora do jogo: abre a pausa.");
                 Abrir();
@@ -166,7 +166,7 @@ namespace Viana
             if (fundo != null) fundo.SetActive(false);
             Time.timeScale = 1f;
 
-            bool prender = prenderCursor && ModoUsaCursor() && !Application.isMobilePlatform;
+            bool prender = prenderCursor && ModoUsaCursor() && !ModoToque.Ativo;
             Cursor.lockState = prender ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !prender;
             estavaPreso = prender;

@@ -92,7 +92,7 @@ namespace Viana
             if (ponteiro == null || !ponteiro.press.wasPressedThisFrame) return false;
 
             // Cursor preso: aponta-se com a mira (centro do ecrã). Cursor livre ou toque: posição do ponteiro.
-            bool cursorPreso = Cursor.lockState == CursorLockMode.Locked && !Application.isMobilePlatform;
+            bool cursorPreso = Cursor.lockState == CursorLockMode.Locked && !ModoToque.Ativo;
 
             // Um clique em cima de um botão da interface não conta.
             if (!cursorPreso && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return false;

@@ -73,6 +73,7 @@ public static class MenuPausaCriador
         rbp.anchorMin = rbp.anchorMax = rbp.pivot = new Vector2(0f, 1f);
         rbp.anchoredPosition = new Vector2(Margem, -Margem);
         rbp.sizeDelta = new Vector2(TamanhoBotaoPausa, TamanhoBotaoPausa);
+        botaoPausa.AddComponent<AreaSegura>();  // fora do recorte da câmara do telemóvel
         Image imgPausa = botaoPausa.AddComponent<Image>();
         imgPausa.sprite = SpriteBotao();
         imgPausa.type = Image.Type.Sliced;

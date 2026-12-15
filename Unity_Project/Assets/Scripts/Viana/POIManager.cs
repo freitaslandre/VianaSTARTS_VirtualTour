@@ -95,7 +95,7 @@ namespace Viana
         // Cursor preso ao centro do ecrã? (No telemóvel não há cursor, por isso conta sempre como "livre".)
         static bool CursorPreso()
         {
-            return Cursor.lockState == CursorLockMode.Locked && !Application.isMobilePlatform;
+            return Cursor.lockState == CursorLockMode.Locked && !ModoToque.Ativo;
         }
 
         // Awake: garante que só existe um POIManager.
@@ -341,7 +341,7 @@ namespace Viana
             Time.timeScale = 1f;           // o jogo volta a andar
 
             // Se o cursor estava preso antes de abrir, volta a prendê-lo para se poder olhar logo com o rato.
-            if (cursorEstavaPreso && !Application.isMobilePlatform)
+            if (cursorEstavaPreso && !ModoToque.Ativo)
             {
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
