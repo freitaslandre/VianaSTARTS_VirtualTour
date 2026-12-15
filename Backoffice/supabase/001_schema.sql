@@ -19,7 +19,7 @@ create table if not exists public.tema (
 -- poi: um ponto de interesse da visita
 -- ---------------------------------------------------------------------------
 create table if not exists public.poi (
-    id               text primary key check (id ~ '^P[0-9]{2}$'),   -- 'P01'..'P20'
+    id               text primary key check (id ~ '^P[0-9]{2}$'),   -- 'P01'..'P99'
     tema_id          text not null references public.tema(id),
     titulo_pt        text not null default '',
     titulo_en        text not null default '',

@@ -100,11 +100,87 @@ MonoBehaviour:
     pontoId: 
     chaveNome: 
     olhar: {x: 0, y: 0}
+  - poiId: P12
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
   - poiId: P05
     pontoId: 
     chaveNome: 
     olhar: {x: 0, y: 0}
+  - poiId: P11
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P10
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P21
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P22
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P17
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P07
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P18
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P06
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P20
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P08
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P03
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P19
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P16
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P09
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
   - poiId: P01
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P13
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P14
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P15
+    pontoId: 
+    chaveNome: 
+    olhar: {x: 0, y: 0}
+  - poiId: P02
     pontoId: 
     chaveNome: 
     olhar: {x: 0, y: 0}

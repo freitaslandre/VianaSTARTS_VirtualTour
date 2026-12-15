@@ -24,4 +24,4 @@ MonoBehaviour:
   imagens: []
   legendas: []
   video: {fileID: 0}
-  raioAtivacao: 3
+  raioAtivacao: 3.5
