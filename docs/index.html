@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Projeto_Viana_Start</title>
+    <title>Unity Web Player | Viana S+T+ARTS</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -20,7 +20,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Projeto_Viana_Start</div>
+        <div id="unity-build-title">Viana S+T+ARTS</div>
       </div>
     </div>
     <script>
@@ -52,15 +52,15 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/docs.loader.js";
+      var loaderUrl = buildUrl + "/WebGL.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/docs.data",
-        frameworkUrl: buildUrl + "/docs.framework.js",
-        codeUrl: buildUrl + "/docs.wasm",
+        dataUrl: buildUrl + "/WebGL.data",
+        frameworkUrl: buildUrl + "/WebGL.framework.js",
+        codeUrl: buildUrl + "/WebGL.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
-        productName: "Projeto_Viana_Start",
+        productName: "Viana S+T+ARTS",
         productVersion: "0.1.0",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
@@ -70,6 +70,11 @@
         //    return true;
         // },
       };
+
+      // Viana STARTS: limita a resolucao interna do canvas a 1,5x o tamanho em CSS.
+      // Em ecras de alta densidade (portateis 4K, telemoveis com devicePixelRatio 3)
+      // o Unity desenharia 4 a 9 vezes mais pixeis do que o necessario.
+      config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
 
       // By default, Unity keeps WebGL canvas render target size matched with
       // the DOM size of the canvas element (scaled by window.devicePixelRatio)
