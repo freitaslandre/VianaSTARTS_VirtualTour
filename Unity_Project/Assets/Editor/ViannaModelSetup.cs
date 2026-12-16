@@ -13,6 +13,7 @@
 
 // O Unity só compila isto no Editor. Sem esta diretiva, a build falharia porque a build não tem UnityEditor.
 #if UNITY_EDITOR
+using System.Collections.Generic;  // HashSet
 using UnityEditor;   // classes do Editor: MenuItem, Selection, Undo, EditorUtility
 using UnityEngine;   // classes base: GameObject, MeshFilter, MeshCollider, Debug
 
@@ -58,7 +59,11 @@ namespace Viana.EditorTools
             int grupo = Undo.GetCurrentGroup();
 
             // Contadores só para escrever o resultado na Consola no fim.
-            int colisores = 0, estaticos = 0, total = 0;
+            int colisores = 0, estaticos = 0, total = 0, moveis = 0;
+
+            // Peças que se mexem em jogo (as que o script CasaGiratoria roda) NÃO podem ser Static:
+            // com Static Batching o Unity junta-as numa malha fixa e elas deixam de se mover no ecrã.
+            HashSet<Transform> pecasMoveis = PecasMoveis();
 
             // Percorre todas as malhas do edifício. GetComponentsInChildren procura em todos os filhos;
             // o "true" inclui também os objetos desativados.
@@ -67,9 +72,26 @@ namespace Viana.EditorTools
                 total++;
                 GameObject go = mf.gameObject;  // o objeto que tem esta malha
 
+                // 0) Peça que se mexe: tira-lhe todas as flags Static e põe-na a usar Light Probes
+                //    (não entra nos lightmaps nem no Occlusion Culling). A colisão continua (segue o transform).
+                if (EMovel(mf.transform, pecasMoveis))
+                {
+                    if (GameObjectUtility.GetStaticEditorFlags(go) != 0)
+                    {
+                        Undo.RecordObject(go, "Não estático");
+                        GameObjectUtility.SetStaticEditorFlags(go, 0);
+                    }
+                    MeshRenderer mr = go.GetComponent<MeshRenderer>();
+                    if (mr != null && mr.receiveGI != ReceiveGI.LightProbes)
+                    {
+                        Undo.RecordObject(mr, "Light Probes");
+                        mr.receiveGI = ReceiveGI.LightProbes;
+                    }
+                    moveis++;
+                }
                 // 1) Marcar como Static (se ainda não estiver).
                 // Undo.RecordObject guarda o estado anterior para o Ctrl+Z funcionar.
-                if (!go.isStatic)
+                else if (!go.isStatic)
                 {
                     Undo.RecordObject(go, "Static");
                     go.isStatic = true;
@@ -92,7 +114,31 @@ namespace Viana.EditorTools
             Undo.CollapseUndoOperations(grupo);
 
             // Escreve o resumo na Consola para podermos confirmar o resultado.
-            Debug.Log("[Viana] Modelo preparado: " + total + " malhas, " + estaticos + " marcadas como Static, " + colisores + " Mesh Colliders adicionados.");
+            Debug.Log("[Viana] Modelo preparado: " + total + " malhas, " + estaticos + " marcadas como Static, " + moveis + " peças móveis deixadas sem Static, " + colisores + " Mesh Colliders adicionados.");
+        }
+
+        // Nomes das peças que rodam com a casa giratória (usados se o script CasaGiratoria não estiver na cena).
+        static readonly string[] NomesMoveis = { "Casa_Giratoria_Paredes", "Casa_Giratoria_Cobertura" };
+
+        // Junta as peças que se mexem: as "partes" de todos os CasaGiratoria da cena.
+        static HashSet<Transform> PecasMoveis()
+        {
+            HashSet<Transform> r = new HashSet<Transform>();
+            foreach (Viana.CasaGiratoria cg in Object.FindObjectsByType<Viana.CasaGiratoria>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (cg.partes != null)
+                    foreach (Transform t in cg.partes)
+                        if (t != null) r.Add(t);
+            return r;
+        }
+
+        // Verdadeiro se a peça (ou um dos seus pais) é uma peça móvel, ou tem um dos nomes da lista.
+        static bool EMovel(Transform t, HashSet<Transform> pecasMoveis)
+        {
+            for (Transform x = t; x != null; x = x.parent)
+                if (pecasMoveis.Contains(x)) return true;
+            foreach (string n in NomesMoveis)
+                if (t.name.StartsWith(n)) return true;
+            return false;
         }
 
         // Devolve verdadeiro se o nome da malha começa por algum dos prefixos da lista acima.
