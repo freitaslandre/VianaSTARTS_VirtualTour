@@ -345,6 +345,7 @@ namespace Viana
             {
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
+                FiltroRato.IgnorarProximosFrames();  // o 1.º movimento depois de prender pode ser um pico
             }
             cursorEstavaPreso = false;
 
