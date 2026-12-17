@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Só carrega scripts daqui e do jsdelivr; só fala com o projeto Supabase. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://gpdyxgmwufnnsbekjxax.supabase.co wss://gpdyxgmwufnnsbekjxax.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Backoffice — Visita Virtual Viana S+T+ARTS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== Ecrã de login ===================== -->
+  <section id="ecra-login" class="ecra-login" hidden>
+    <form id="form-login" class="cartao login" novalidate>
+      <h1>Backoffice</h1>
+      <p class="subtitulo">Visita Virtual — Viana S+T+ARTS Center</p>
+
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" autocomplete="username" required>
+
+      <label for="login-pass">Palavra-passe</label>
+      <input id="login-pass" type="password" autocomplete="current-password" required>
+
+      <button id="btn-entrar" type="submit" class="btn primario">Entrar</button>
+      <p id="login-erro" class="mensagem erro" role="alert" hidden></p>
+      <p class="nota">Não há registo público. As contas são criadas pelo administrador no painel do Supabase.</p>
+    </form>
+  </section>
+
+  <!-- ===================== Aplicação ===================== -->
+  <div id="app" class="app" hidden>
+    <header class="topo">
+      <div class="marca">
+        <strong>Backoffice</strong>
+        <span class="marca-sub">Visita Virtual Viana S+T+ARTS</span>
+      </div>
+      <div class="topo-direita">
+        <span class="versao" title="versao_dados do manifesto (get_manifesto)">
+          Versão dos dados: <code id="versao-dados">…</code>
+        </span>
+        <span id="utilizador" class="utilizador"></span>
+        <button id="btn-sair" type="button" class="btn">Terminar sessão</button>
+      </div>
+    </header>
+
+    <div id="aviso-global" class="mensagem" role="status" hidden></div>
+
+    <main class="layout">
+      <!-- Lista dos POIs -->
+      <aside class="painel lista">
+        <div class="lista-topo">
+          <h2>Pontos de interesse</h2>
+          <input id="pesquisa" type="search" placeholder="Pesquisar por id ou título…" aria-label="Pesquisar POIs">
+        </div>
+        <ul id="lista-pois" class="lista-pois" aria-label="Lista de POIs"></ul>
+        <p id="lista-vazia" class="nota" hidden>Nenhum POI encontrado.</p>
+      </aside>
+
+      <!-- Editor -->
+      <section class="painel editor">
+        <div id="editor-vazio" class="editor-vazio">
+          <p>Escolha um POI na lista para editar.</p>
+        </div>
+
+        <div id="editor" hidden>
+          <div class="editor-topo">
+            <h2><span id="ed-id" class="id-poi"></span> <span id="ed-titulo-cab"></span></h2>
+            <span id="ed-estado-gravacao" class="estado"></span>
+          </div>
+
+          <form id="form-poi" novalidate>
+            <div class="grelha-2">
+              <div class="campo">
+                <label for="ed-tema">Tema</label>
+                <select id="ed-tema" required></select>
+              </div>
+              <div class="campo">
+                <label for="ed-raio">Raio de ativação (metros)</label>
+                <input id="ed-raio" type="number" min="0.1" step="0.1" required>
+              </div>
+            </div>
+
+            <label class="interruptor">
+              <input id="ed-ativo" type="checkbox">
+              <span>Ativo (visível na app)</span>
+            </label>
+
+            <fieldset>
+              <legend>Português</legend>
+              <label for="ed-titulo-pt">Título</label>
+              <input id="ed-titulo-pt" type="text" maxlength="200">
+              <label for="ed-resumo-pt">Resumo</label>
+              <textarea id="ed-resumo-pt" rows="2"></textarea>
+              <label for="ed-texto-pt">Texto</label>
+              <textarea id="ed-texto-pt" rows="7"></textarea>
+            </fieldset>
+
+            <fieldset>
+              <legend>Inglês</legend>
+              <label for="ed-titulo-en">Title</label>
+              <input id="ed-titulo-en" type="text" maxlength="200">
+              <label for="ed-resumo-en">Summary</label>
+              <textarea id="ed-resumo-en" rows="2"></textarea>
+              <label for="ed-texto-en">Text</label>
+              <textarea id="ed-texto-en" rows="7"></textarea>
+            </fieldset>
+
+            <p class="nota">A posição 3D do POI não se edita aqui (é definida na cena do Unity).</p>
+
+            <div class="acoes">
+              <button id="btn-repor" type="button" class="btn">Repor</button>
+              <button id="btn-gravar" type="submit" class="btn primario">Gravar alterações</button>
+            </div>
+            <div id="ed-mensagem" class="mensagem" role="status" hidden></div>
+          </form>
+
+          <!-- Media -->
+          <section class="media">
+            <h3>Imagens do POI</h3>
+            <ul id="lista-media" class="lista-media"></ul>
+            <p id="media-vazia" class="nota" hidden>Este POI ainda não tem imagens.</p>
+
+            <div class="carregar">
+              <h4>Carregar imagens</h4>
+              <p class="nota">JPG, PNG ou WebP, até <span id="max-mb"></span> MB cada. Ficam no fim da lista.</p>
+              <input id="media-ficheiros" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+              <div class="grelha-2">
+                <div class="campo">
+                  <label for="media-legenda-pt">Legenda PT (opcional)</label>
+                  <input id="media-legenda-pt" type="text" maxlength="300">
+                </div>
+                <div class="campo">
+                  <label for="media-legenda-en">Legenda EN (opcional)</label>
+                  <input id="media-legenda-en" type="text" maxlength="300">
+                </div>
+              </div>
+              <button id="btn-carregar" type="button" class="btn primario">Carregar</button>
+            </div>
+            <div id="media-mensagem" class="mensagem" role="status" hidden></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="carregar-inicial" class="carregar-inicial">A carregar…</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

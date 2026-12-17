@@ -13,6 +13,8 @@ da função `get_manifesto()`.
 | `supabase/002_seguranca.sql` | Ativa RLS, define quem lê/escreve e cria o bucket público `media`. |
 | `supabase/003_manifesto.sql` | Cria a função `get_manifesto()` (o JSON que o Unity consome). |
 | `supabase/004_dados_iniciais.sql` | Insere os 4 temas e os 16 POIs (idempotente). |
+| `supabase/005_sincronizar_pois.sql` | Sincroniza a tabela `poi` com os 22 POIs do Unity (só preenche campos vazios). |
+| `../docs/backoffice/` | Página web do backoffice (ver [Página do backoffice](#página-do-backoffice)). |
 
 Aplicar **sempre por esta ordem**. Todos os ficheiros podem ser corridos de novo
 sem dar erro. Atenção: voltar a correr o `004` repõe os textos/posições dos 16
@@ -102,3 +104,65 @@ curl -X PATCH "$SUPABASE_URL/rest/v1/poi?id=eq.P01" \
   -H "apikey: $SUPABASE_ANON_KEY" -H "Content-Type: application/json" \
   -d '{"titulo_pt":"teste"}'
 ```
+
+## Página do backoffice
+
+Página web para editar os conteúdos dos POIs sem abrir o Unity. Fica em
+`docs/backoffice/` (`index.html`, `app.js`, `style.css`) e é publicada pelo
+GitHub Pages em:
+
+<https://freitaslandre.github.io/VianaSTARTS_VirtualTour/backoffice/>
+
+(a página só aparece online depois de as alterações chegarem ao ramo que o
+GitHub Pages publica).
+
+### O que permite fazer
+
+- Ver a lista dos POIs (id, título PT, tema, ativo/inativo) e pesquisar por id
+  ou título.
+- Editar título, resumo e texto em PT e EN, o tema, o raio de ativação e se o
+  POI está ativo. A posição 3D **não** se edita aqui (vem da cena do Unity).
+- Gerir as imagens de cada POI: ver, carregar novas (JPG, PNG ou WebP, até
+  5 MB cada; ficam no bucket `media`, na pasta `<id do POI>/`), mudar a ordem e
+  apagar (apaga o registo da tabela `media` e o ficheiro do Storage).
+- Ver a versão atual dos dados (`versao_dados` de `get_manifesto()`). Depois de
+  cada gravação, a página mostra a versão antes → depois: a app recebe as
+  alterações na próxima vez que abrir com Internet.
+
+A página usa **só a chave pública** (publishable), a mesma do
+`ConfigSupabase.asset` do Unity. Quem escreve é o utilizador com sessão
+iniciada; as regras do `002_seguranca.sql` não deixam o público escrever.
+
+### Criar contas (no painel do Supabase)
+
+Não há registo na página: as contas são criadas por quem administra o projeto.
+
+1. <https://supabase.com/dashboard> → projeto → **Authentication** → **Users**.
+2. **Add user** → **Create new user**.
+3. Escrever o e-mail e uma palavra-passe e marcar **Auto Confirm User**.
+4. Dar o e-mail e a palavra-passe à pessoa (por um canal privado). A página
+   não tem "recuperar palavra-passe": para a mudar, o administrador abre o
+   utilizador em **Authentication → Users** e define uma nova.
+
+Para tirar o acesso a alguém: **Authentication → Users** → apagar o utilizador.
+
+### Registo público desligado (obrigatório)
+
+As regras dão escrita a **qualquer** utilizador autenticado. Por isso o registo
+público tem de estar desligado, senão qualquer pessoa com a chave pública
+podia criar uma conta e alterar os conteúdos:
+
+**Authentication → Sign In / Providers** → desligar **Allow new users to sign up**
+→ **Save**.
+
+As contas criadas à mão em **Add user** continuam a funcionar com o registo
+desligado.
+
+### Como usar
+
+1. Abrir o endereço acima e entrar com e-mail e palavra-passe.
+2. Escolher um POI na lista, alterar os campos e carregar em
+   **Gravar alterações** (pede confirmação e mostra sucesso ou erro).
+3. Em **Imagens do POI**: escolher ficheiros → **Carregar**; usar ↑/↓ para a
+   ordem; **Apagar** pede confirmação.
+4. No fim, **Terminar sessão**.
