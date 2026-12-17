@@ -169,6 +169,7 @@ namespace Viana
             bool prender = prenderCursor && ModoUsaCursor() && !ModoToque.Ativo;
             Cursor.lockState = prender ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !prender;
+            if (prender) FiltroRato.IgnorarProximosFrames();  // o 1.º movimento depois de prender pode ser um pico
             estavaPreso = prender;
             ignorarPerdaAte = Time.unscaledTime + 0.5f;
         }

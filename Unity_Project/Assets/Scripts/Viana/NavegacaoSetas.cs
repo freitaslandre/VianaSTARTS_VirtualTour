@@ -231,7 +231,7 @@ namespace Viana
 
             if (CursorPreso() && rato != null)
             {
-                delta = rato.delta.ReadValue() * sens;
+                delta = FiltroRato.Delta(rato) * sens;  // sem picos do browser (ver FiltroRato)
             }
             else if (Toque())
             {
@@ -528,6 +528,7 @@ namespace Viana
         static void PrenderCursor(bool prender)
         {
             Cursor.lockState = prender ? CursorLockMode.Locked : CursorLockMode.None;
+            if (prender) FiltroRato.IgnorarProximosFrames();  // o 1.º movimento depois de prender pode ser um pico
             Cursor.visible = !prender;
         }
     }

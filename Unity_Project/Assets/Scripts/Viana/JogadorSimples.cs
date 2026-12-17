@@ -48,8 +48,8 @@ namespace Viana
         [Tooltip("Altura do salto em metros")]public float alturaSalto = 1.0f;
 
         [Header("Olhar")]
-        [Tooltip("Graus por pixel de movimento do rato")]
-        public float sensibilidade = 0.1f;  // quanto mais alto, mais depressa a câmara roda
+        [Tooltip("Já não é usado: o rato usa a sensibilidade das Definições (Definicoes.Sensibilidade)")]
+        public float sensibilidade = 0.1f;  // mantido só para não perder o valor guardado na cena
         public float limiteVertical = 85f;  // impede de olhar para cima/baixo além de 85° (evita "virar de cabeça para baixo")
         [Tooltip("Multiplica a sensibilidade das Definições quando se arrasta o dedo no ecrã")]
         public float fatorToque = 1.5f;
@@ -130,8 +130,11 @@ namespace Viana
             if (cursorPreso && rato != null)
             {
                 // delta = quanto o rato se moveu neste frame, em pixels (x = direita/esquerda, y = cima/baixo).
-                // Multiplicamos pela sensibilidade para converter pixels em graus.
-                Vector2 delta = rato.delta.ReadValue() * sensibilidade;
+                // O FiltroRato tira os picos que o browser envia com o ponteiro bloqueado e ignora os
+                // primeiros frames depois de prender o cursor. NÃO se multiplica por Time.deltaTime:
+                // os píxeis já são "deste frame", por isso a rotação é a mesma a qualquer FPS.
+                // Multiplicamos pela sensibilidade das Definições (graus por píxel).
+                Vector2 delta = FiltroRato.Delta(rato) * Definicoes.Sensibilidade;
 
                 // Rodar o CORPO do jogador à volta do eixo Y (vertical): vira para a esquerda/direita.
                 transform.Rotate(0f, delta.x, 0f);
@@ -249,6 +252,7 @@ namespace Viana
         {
             // Locked = cursor fixo ao centro e invisível para movimento; None = cursor livre.
             Cursor.lockState = prender ? CursorLockMode.Locked : CursorLockMode.None;
+            if (prender) FiltroRato.IgnorarProximosFrames();  // o 1.º movimento depois de prender pode ser um pico
             // Esconde o cursor quando está preso, mostra-o quando está livre.
             Cursor.visible = !prender;
         }

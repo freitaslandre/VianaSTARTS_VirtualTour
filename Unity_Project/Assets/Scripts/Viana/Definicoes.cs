@@ -75,8 +75,8 @@ namespace Viana
             }
         }
 
-        // Sensibilidade da câmara (graus por píxel). Usada ao arrastar o dedo (JogadorSimples, Setas,
-        // Visita Guiada) e ao olhar com o rato nas Setas e na Visita Guiada.
+        // Sensibilidade da câmara (graus por píxel). Usada ao arrastar o dedo e ao olhar com o rato
+        // (JogadorSimples, Setas e Visita Guiada).
         public static float Sensibilidade
         {
             get { return PlayerPrefs.GetFloat(ChaveSensibilidade, 0.1f); }
